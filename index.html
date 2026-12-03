@@ -709,6 +709,7 @@ function bridgeSim(specs,L){const h=L.gap/2,V=voxels(specs),out={ok:false,fail:'
   out.ok=true;out.fail='';return out}
 /* ---------- เรือฟิสิกส์จริง (cannon-es) ---------- */
 const WL=0,PDT=1/120,GRAV=9.8;let CANNON=null,play=null;
+function crateTex(){if(crateTex.t)return crateTex.t;crateTex.t=canvasTex(x=>{x.fillStyle='#ffb347';x.fillRect(0,0,128,128);x.strokeStyle='#9a5b12';x.lineWidth=12;x.strokeRect(6,6,116,116);x.fillStyle='#fff3c4';x.fillRect(52,0,24,128)});return crateTex.t}
 async function physLib(){if(!CANNON)CANNON=await import('cannon-es');return CANNON}
 function greedy(I,J,K,has){const used=new Uint8Array(I*J*K),id=(i,j,k)=>(j*K+k)*I+i,out=[];
   for(let j=0;j<J;j++)for(let k=0;k<K;k++)for(let i=0;i<I;i++){if(used[id(i,j,k)]||!has(i,j,k))continue;let a=1,b=1,c=1;
@@ -736,7 +737,7 @@ async function makeBoatWorld(specs){const C=await physLib(),H=hullData(specs);if
   const world=new C.World({gravity:new C.Vec3(0,-GRAV,0)});world.solver.iterations=12;world.defaultContactMaterial.friction=.55;world.defaultContactMaterial.restitution=.02;
   const body=new C.Body({mass:H.mass,linearDamping:.25,angularDamping:.55});H.sBox.forEach(b=>body.addShape(new C.Box(new C.Vec3(...b.h)),new C.Vec3(...b.c)));
   body.position.set(H.com[0],H.com[1]+.35,H.com[2]);body.updateMassProperties();world.addBody(body);
-  const crates=[],cg=new THREE.BoxGeometry(.46,.46,.46),cm=new THREE.MeshStandardMaterial({color:0xc98b4a,roughness:.8,map:TEX.wood}),cG=addTmp(new THREE.Group());
+  const crates=[],cg=new THREE.BoxGeometry(.46,.46,.46),cm=new THREE.MeshStandardMaterial({roughness:.8,map:crateTex()}),cG=addTmp(new THREE.Group());
   const maskMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,stencilWrite:true,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp}),maskG=addTmp(new THREE.Group());
   H.aBox.forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b.h[0]*2,b.h[1]*2,b.h[2]*2),maskMat);m.position.set(...b.c);m.renderOrder=2;maskG.add(m)});
   let flood=0,t=0;const S={H,body,world,crates,get flood(){return flood},get t(){return t}};
