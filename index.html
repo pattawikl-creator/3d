@@ -344,7 +344,9 @@ const LV=[
  {id:'br2',sn:'สะพานรถ',n:'ภารกิจ: สะพานรถยนต์',type:'bridge',gap:6,veh:'car',lane:1.5,hv:1.2,W:4,budget:12,b3:7,s:[],desc:'เหวกว้าง 6 ช่อง รถยนต์หนักกว่าคน 4 เท่า สะพานช่วงยาวจะแอ่นแล้วหัก ลองทำพื้นให้หนา ทำคานด้านข้าง หรือตั้งเสาจากก้นเหว',goals:[['★','รถข้ามได้'],['★★','ใช้งบไม่เกิน 12'],['★★★','ใช้งบไม่เกิน 7']]},
  {id:'boat3',sn:'ของหนัก',n:'ภารกิจ: สินค้าหนักไม่เท่ากัน',type:'boat',mode:'heavy',s:[],budget:20,need:[120,200,260],desc:'มีทั้งกล่อง (10 กก.) และก้อนหิน (30 กก.) และจะหย่อนลงเยื้องไปฝั่งขวาก่อน เรือที่แคบจะเอียงจนคว่ำ ต้องคิดเรื่องสมดุล',goals:[['★','บรรทุกได้ 120 กก. ขึ้นไป'],['★★','200 กก. ขึ้นไป'],['★★★','260 กก. ขึ้นไป']]},
  {id:'br3',sn:'รถถัง',n:'ภารกิจ: สะพานรถถัง',type:'bridge',gap:8,veh:'tank',lane:2,hv:1.5,W:15,budget:30,b3:22,s:[],desc:'รถถังหนัก 15 เท่าของคน กว้าง 2 ช่อง เหวกว้าง 8 ช่อง ต้องมีเสาตั้งจากก้นเหว เลือกวัสดุให้ถูกที่ หินทนแรงกด ไม้กับเหล็กทนการดัด',goals:[['★','รถถังข้ามได้'],['★★','ใช้งบไม่เกิน 30'],['★★★','ใช้งบไม่เกิน 22']]},
- {id:'sail',sn:'เรือใบ',n:'ภารกิจ: เรือใบต้านลม',type:'boat',mode:'sail',wind:3,tmax:40,s:[],budget:25,need:[40,20,10],desc:'ต่อเรือใบให้ลมพาไปถึงเส้นชัย ลมดันทุกชิ้นที่โผล่พ้นน้ำ ยิ่งสูงลมยิ่งแรง และมีลมกระโชกเป็นช่วง ๆ ใบเรือ (แผ่นตั้งสูง) ยิ่งใหญ่ยิ่งเร็ว แต่ถ้าเรือเล็กหรือแคบจะคว่ำ ลองถ่วงหินไว้ท้องเรือ',goals:[['★','ถึงเส้นชัยภายใน 40 วินาที'],['★★','ภายใน 20 วินาที'],['★★★','ภายใน 10 วินาที ใช้งบไม่เกิน 25']]}
+ {id:'sail',sn:'เรือใบ',n:'ภารกิจ: เรือใบต้านลม',type:'boat',mode:'sail',wind:3,tmax:40,s:[],budget:25,need:[40,20,10],desc:'ต่อเรือใบให้ลมพาไปถึงเส้นชัย ลมดันทุกชิ้นที่โผล่พ้นน้ำ ยิ่งสูงลมยิ่งแรง และมีลมกระโชกเป็นช่วง ๆ ใบเรือ (แผ่นตั้งสูง) ยิ่งใหญ่ยิ่งเร็ว แต่ถ้าเรือเล็กหรือแคบจะคว่ำ ลองถ่วงหินไว้ท้องเรือ',goals:[['★','ถึงเส้นชัยภายใน 40 วินาที'],['★★','ภายใน 20 วินาที'],['★★★','ภายใน 10 วินาที ใช้งบไม่เกิน 25']]},
+ {id:'bombboat',sn:'ถล่มเรือ',n:'ภารกิจ: เรือฝ่าห่ากระสุน',type:'boat',mode:'bomb',load:6,bombs:[3,4,5],J:7,D:2.6,gap:1.3,s:[],budget:22,need:[2,4,6],desc:'ต่อเรือบรรทุก 6 กล่อง แล้วจะมีระเบิดตกใส่ 3 ระลอก ชิ้นที่โดนจะแตก กล่องกระเด็นตกน้ำได้ ถ้าผนังแตกน้ำจะทะลักเข้า วัสดุแข็งทนระเบิดได้มากกว่า แต่หนักและแพง',goals:[['★','รอดครบ 3 ระลอก เหลือกล่อง 2 กล่องขึ้นไป'],['★★','เหลือ 4 กล่องขึ้นไป'],['★★★','เหลือครบ 6 กล่อง ใช้งบไม่เกิน 22']]},
+ {id:'blitz',sn:'จรวดถล่ม',n:'ภารกิจ: จรวดถล่มบ้าน (บอส)',type:'rocket',waves:[[[0,6],[180,6],[90,8]],[[45,22],[225,18],[270,6],[135,30]],[[0,55],[90,40],[180,25],[300,12],[60,70]]],J:8,D:3,gap:1.1,s:[],budget:30,desc:'ด่านบอส! สร้างบังเกอร์ปกป้องตุ๊กตา จรวดจะยิงมาจากทุกทิศ 3 ระลอก ทั้งแนวราบและจากฟ้า ชิ้นที่โดนระเบิดจะแตกหรือกระเด็น หินกับเหล็กทนระเบิดได้ดี ไม้พอได้ กระจกกับโฟมแตกทันที',goals:[['★','ตุ๊กตารอดระลอกที่ 1'],['★★','รอดระลอกที่ 2'],['★★★','รอดครบ 3 ระลอก ใช้งบไม่เกิน 30']]}
 ];
 
 /* ---------- CSG + build ---------- */
@@ -647,8 +649,9 @@ function setupCanyon(L){const h=L.gap/2,Wc=8.5-h,dep=7;FLOOR=-4;GAP=L.gap;island
 function setupMission(L){while(missionG.children.length)missionG.remove(missionG.children[0]);doll=null;veh=null;
   const wasCanyon=!!GAP;FLOOR=0;GAP=0;grounds=[top];island.visible=true;
   if(L.type==='bridge')setupCanyon(L);else if(wasCanyon){cam.position.set(5,9,17);orbit.target.set(0,1,0)}
-  $('mats').hidden=!L.type;$('bPlay').hidden=L.type!=='boat'||L.mode==='sail';$('matBox').hidden=!L.type;$('swBox').hidden=!!L.type;updGhostLook();if(!L.type)return;
-  if(L.type==='storm'||L.type==='sun')doll=makeDoll();
+  $('mats').hidden=!L.type;$('bPlay').hidden=L.type!=='boat'||L.mode==='sail'||L.mode==='bomb';$('matBox').hidden=!L.type;$('swBox').hidden=!!L.type;updGhostLook();if(!L.type)return;
+  if(L.type==='storm'||L.type==='sun'||L.type==='rocket')doll=makeDoll();
+  if(L.type==='rocket'){const w=labelMesh('จรวดจะยิงมาจากทุกทิศ ทั้งแนวราบและจากฟ้า','#ef476f',6.4);w.position.set(0,.02,4.2);missionG.add(w)}
   if(L.type==='storm'){const w=labelMesh('← ลมพัดมาจากฝั่งนี้','#16224a',4.4);w.position.set(5.4,.02,4.6);missionG.add(w)}
   if(L.type==='sun'){const P=[];for(let th=SUN_T[0];th<=SUN_T[8]+1e-6;th+=2*D2R)P.push(sunDir(th).multiplyScalar(7.2));const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineDashedMaterial({color:0xff8a00,dashSize:.5,gapSize:.35}));ln.computeLineDistances();ln.raycast=()=>{};missionG.add(ln);
     [[SUN_T[0],'เช้า'],[Math.PI/2,'เที่ยง'],[SUN_T[8],'เย็น']].forEach(([th,t])=>{const p=sunDir(th).multiplyScalar(7.2),s=new THREE.Mesh(new THREE.SphereGeometry(.4,16,10),new THREE.MeshBasicMaterial({color:0xffc93c}));s.position.copy(p);s.raycast=()=>{};const l=spriteLabel('☀ '+t,'#ff8a00','#fff');l.position.copy(p).add(new THREE.Vector3(0,.95,0));missionG.add(s,l)});
@@ -737,7 +740,7 @@ function hullData(specs){const V=voxels(specs);if(!V.size)return null;const G=gr
   return{V,com,mass:M*V3,solid:L(solid),air:L(air),mouth:L(mouth),sBox:boxes(greedy(I,J,K,(i,j,k)=>!!g[id(i,j,k)])),aBox:boxes(greedy(I,J,K,isAir)),
     lo:[mn.x-VOX-com[0],mn.y-com[1],mn.z-VOX-com[2]],hi:[mn.x+(I-1)*VOX-com[0],mn.y+J*VOX-com[1],mn.z+(K-1)*VOX-com[2]],cost:matStats(V).cost}}
 function rotv(q,x,y,z){const ix=q.w*x+q.y*z-q.z*y,iy=q.w*y+q.z*x-q.x*z,iz=q.w*z+q.x*y-q.y*x,iw=-q.x*x-q.y*y-q.z*z;return[ix*q.w+iw*-q.x+iy*-q.z-iz*-q.y,iy*q.w+iw*-q.y+iz*-q.x-ix*-q.z,iz*q.w+iw*-q.z+ix*-q.y-iy*-q.x]}
-async function makeBoatWorld(specs,opt={}){const C=await physLib(),H=hullData(specs);if(!H)return null;const wl=opt.wl||(()=>WL),hd=opt.hd??1.5;
+async function makeBoatWorld(specs,opt={}){const C=await physLib();let H=hullData(specs);if(!H)return null;const wl=opt.wl||(()=>WL),hd=opt.hd??1.5;
   const world=new C.World({gravity:new C.Vec3(0,-GRAV,0)});world.solver.iterations=12;world.defaultContactMaterial.friction=.55;world.defaultContactMaterial.restitution=.02;
   const body=new C.Body({mass:H.mass,linearDamping:.25,angularDamping:.55});H.sBox.forEach(b=>body.addShape(new C.Box(new C.Vec3(...b.h)),new C.Vec3(...b.c)));
   body.position.set(H.com[0]+(opt.x0||0),H.com[1]+.35,H.com[2]);body.updateMassProperties();world.addBody(body);
@@ -759,6 +762,9 @@ async function makeBoatWorld(specs,opt={}){const C=await physLib(),H=hullData(sp
   const isOn=c=>{const l=S.local(c.b.position),P=c.b.position;return P.y>wl(P.x,P.z,t)-1.2&&l[0]>H.lo[0]-.15&&l[0]<H.hi[0]+.15&&l[2]>H.lo[2]-.15&&l[2]<H.hi[2]+.15&&l[1]>H.lo[1]-.2&&l[1]<H.hi[1]+.4&&c.b.velocity.length()<2.5};
   S.onboard=()=>crates.filter(isOn).length;S.onboardW=()=>crates.filter(isOn).reduce((a,c)=>a+c.w,0);
   S.health=()=>{const q=body.quaternion,up=rotv(q,0,1,0),p=body.position;if(up[1]<Math.cos(55*D2R))return'capsize';if(flood>=.5)return'swamp';let top=-1e9;for(const a of H.solid)top=Math.max(top,p.y+rotv(q,a[0],a[1],a[2])[1]);if(top<wl(p.x,p.z,t)-.05){S.sk=(S.sk||0)+1;if(S.sk>20)return'sunk'}else S.sk=0;return''};
+  S.rebuild=sp=>{const H2=hullData(sp);if(!H2){S.dead=true;return}const q=body.quaternion,p=body.position,v=rotv(q,H2.com[0]-H.com[0],H2.com[1]-H.com[1],H2.com[2]-H.com[2]);body.position.set(p.x+v[0],p.y+v[1],p.z+v[2]);
+    while(body.shapes.length)body.removeShape(body.shapes[0]);H2.sBox.forEach(b=>body.addShape(new C.Box(new C.Vec3(...b.h)),new C.Vec3(...b.c)));body.mass=H2.mass;body.updateMassProperties();
+    while(maskG.children.length)maskG.remove(maskG.children[0]);H2.aBox.forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b.h[0]*2,b.h[1]*2,b.h[2]*2),maskMat);m.position.set(...b.c);m.renderOrder=2;maskG.add(m)});H=H2;S.H=H2};
   return S}
 function boatSlots(S){const H=S.H,cols=[];if(H.air.length){const lowY=Math.min(...H.air.map(a=>a[1])),fl=H.air.filter(a=>Math.abs(a[1]-lowY)<1e-6),set=new Set(fl.map(a=>Math.round(a[0]*8)+','+Math.round(a[2]*8)));
     const xs=fl.map(a=>a[0]),zs=fl.map(a=>a[2]),x0=Math.min(...xs)-VOX/2,x1=Math.max(...xs)+VOX/2,z0=Math.min(...zs)-VOX/2,z1=Math.max(...zs)+VOX/2,nx=Math.max(1,Math.floor((x1-x0)/.5)),nz=Math.max(1,Math.floor((z1-z0)/.5)),ox=x0+((x1-x0)-nx*.5)/2,oz=z0+((z1-z0)-nz*.5)/2;
@@ -818,6 +824,66 @@ async function boatPlayStart(){const L=LV[lv];if(L.type!=='boat'||testing)return
 function playDrop(cx,cy){if(!play)return;rayAt(cx,cy);const S=play.S;if(S.crates.length>=120)return toast('กล่องเยอะเกินแล้ว');const h=ray.intersectObjects(group.children,false)[0];let p;
   if(h)p=h.point;else{const t=(WL-ray.ray.origin.y)/ray.ray.direction.y;if(!(t>0))return;p=ray.ray.origin.clone().addScaledVector(ray.ray.direction,t)}
   const top=S.toWorld(0,S.H.hi[1],0)[1];S.drop(p.x,Math.max(top,p.y)+1.1,p.z)}
+/* ---------- ระเบิด: จรวดถล่มบ้าน / ระเบิดถล่มเรือ (ฟิสิกส์จริง + ความทนของวัสดุ) ---------- */
+const TOUGH={wood:1,stone:1.7,steel:4,glass:.2,foam:.25};
+function rng(seed){let s=seed>>>0;return()=>((s=(s*1664525+1013904223)>>>0)/4294967296)}
+function pieceBoxes(spec,holes){const V=voxels([spec,...holes]);if(!V.size)return null;const G=grid(V),{g,I,J,K}=G,mn=V.mn;
+  const bx=greedy(I,J,K,(i,j,k)=>!!g[(j*K+k)*I+i]).map(([i,j,k,a,c,d])=>({c:[mn.x+(i-1+a/2)*VOX,mn.y+(j+c/2)*VOX,mn.z+(k-1+d/2)*VOX],h:[a*VOX/2,c*VOX/2,d*VOX/2]}));
+  let cx=0,cy=0,cz=0,w=0;bx.forEach(b=>{const v=b.h[0]*b.h[1]*b.h[2];cx+=b.c[0]*v;cy+=b.c[1]*v;cz+=b.c[2]*v;w+=v});return{bx,com:[cx/w,cy/w,cz/w],vol:V.size*V3}}
+function boom(p,big){const g=addTmp(new THREE.Group());const f=new THREE.Mesh(new THREE.SphereGeometry(.5,16,12),new THREE.MeshBasicMaterial({color:0xffb020,transparent:true,opacity:.95}));const s=new THREE.Mesh(new THREE.SphereGeometry(.5,12,8),new THREE.MeshBasicMaterial({color:0x444444,transparent:true,opacity:.55}));g.add(f,s);g.position.copy(p);
+  tone([[70,0,.6,30],[140,0,.25,40]],'sawtooth',.2);const t0=performance.now(),R=big?2.6:2;(function a(){const t=(performance.now()-t0)/700;if(t>1){missionG.remove(g);return}f.scale.setScalar(.3+R*t);f.material.opacity=.95*(1-t);s.scale.setScalar(.5+R*1.3*t);s.position.y=t*1.2;s.material.opacity=.55*(1-t);requestAnimationFrame(a)})()}
+function shatter(mesh,n=10){const b=unionBox([mesh]),c=b.getCenter(new THREE.Vector3()),col=mesh.material.color?mesh.material.color.clone():new THREE.Color(0x999999);const g=addTmp(new THREE.Group()),geo=new THREE.BoxGeometry(.18,.18,.18),m=new THREE.MeshStandardMaterial({color:col,map:mesh.material.map||null});
+  for(let i=0;i<n;i++){const d=new THREE.Mesh(geo,m);d.position.copy(c).add(new THREE.Vector3((Math.random()-.5),(Math.random()-.5),(Math.random()-.5)));d.userData.v=new THREE.Vector3((Math.random()-.5)*6,2+Math.random()*4,(Math.random()-.5)*6);g.add(d)}
+  const t0=performance.now();(function a(){const t=(performance.now()-t0)/1000;if(t>1.4){missionG.remove(g);return}g.children.forEach(d=>{d.position.addScaledVector(d.userData.v,.016);d.userData.v.y-=.16;d.rotation.x+=.2});requestAnimationFrame(a)})()}
+function makeRocket(){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.CylinderGeometry(.09,.09,.7,12),new THREE.MeshStandardMaterial({color:0xe9edf2})),n=new THREE.Mesh(new THREE.ConeGeometry(.09,.25,12),new THREE.MeshStandardMaterial({color:0xef476f})),fl=new THREE.Sprite(new THREE.SpriteMaterial({map:flameTex(),transparent:true,depthWrite:false}));
+  b.rotation.z=-Math.PI/2;n.rotation.z=-Math.PI/2;n.position.x=.47;fl.position.x=-.55;fl.scale.set(.5,.35,1);g.add(b,n,fl);g.traverse(o=>o.raycast=()=>{});return g}
+/* โลกฟิสิกส์ของบ้าน: แต่ละชิ้นเป็นวัตถุแยก วางทับกันบนพื้น ไม่ติดกาว */
+async function makePieceWorld(){const C=await physLib(),world=new C.World({gravity:new C.Vec3(0,-GRAV,0)});world.allowSleep=true;world.solver.iterations=14;world.defaultContactMaterial.friction=.7;world.defaultContactMaterial.restitution=.02;
+  const ground=new C.Body({mass:0,shape:new C.Plane()});ground.quaternion.setFromEuler(-Math.PI/2,0,0);world.addBody(ground);
+  const specs=solidSpecs(),holes=specs.filter(s=>s.h),items=[];
+  group.children.forEach((m,i)=>{const sp=specs[i];if(sp.h||SH[sp.t].decor){m.visible=!sp.h;return}const P=pieceBoxes(sp,holes);if(!P){m.visible=false;return}const M=MATS[sp.m]||MATS.wood;
+    const body=new C.Body({mass:Math.max(.05,P.vol*M.rho*2),sleepSpeedLimit:.15,sleepTimeLimit:.3,linearDamping:.05,angularDamping:.1});P.bx.forEach(b=>body.addShape(new C.Box(new C.Vec3(b.h[0]*.98,b.h[1]*.98,b.h[2]*.98)),new C.Vec3(b.c[0]-P.com[0],b.c[1]-P.com[1],b.c[2]-P.com[2])));
+    body.position.set(...P.com);world.addBody(body);body.sleep();const hp=P.vol*(TOUGH[sp.m]||1)*2.4;items.push({m,body,com:P.com,pos0:m.position.clone(),q0:m.quaternion.clone(),hp,hp0:hp,alive:true,mat:sp.m||'wood'})});
+  const W={world,items,C};W.step=n=>{for(let i=0;i<n;i++)world.step(PDT)};
+  W.sync=()=>items.forEach(it=>{if(!it.alive)return;const b=it.body,q=new THREE.Quaternion(b.quaternion.x,b.quaternion.y,b.quaternion.z,b.quaternion.w),qd=q.clone(),off=it.pos0.clone().sub(new THREE.Vector3(...it.com)).applyQuaternion(qd);it.m.position.set(b.position.x+off.x,b.position.y+off.y,b.position.z+off.z);it.m.quaternion.copy(qd).multiply(it.q0)});
+  W.blast=(p,R,J,D)=>{let killed=0;items.forEach(it=>{if(!it.alive)return;const bb=unionBox([it.m]),cl=bb.clampPoint(p,new THREE.Vector3()),d=cl.distanceTo(p);if(d>R)return;const k=1-d/R,b=it.body;b.wakeUp();
+      const dir=new THREE.Vector3(b.position.x,b.position.y,b.position.z).sub(p).normalize();b.applyImpulse(new C.Vec3(dir.x*J*k,(dir.y*.5+.5)*J*k,dir.z*J*k),new C.Vec3(cl.x,cl.y,cl.z));
+      it.hp-=D*k*k;if(it.hp<=0){it.alive=false;world.removeBody(b);shatter(it.m,14);it.m.visible=false;killed++}else if(it.hp<it.hp0*.5&&it.m.material.color)it.m.material.color.multiplyScalar(.82)});return killed};
+  W.blocked=(a,b)=>{const dir=b.clone().sub(a),L=dir.length();ray.set(a,dir.normalize());ray.far=L;const h=ray.intersectObjects(items.filter(i=>i.alive).map(i=>i.m),false)[0];ray.far=Infinity;return!!h};
+  return W}
+async function rocketRun(L,mine){const W=await makePieceWorld(),DC=new THREE.Vector3(0,.75,0),rand=rng(7),SPF=RM?6:3;missionDirty=true;stage.classList.add('storm');hemi.intensity*=.6;
+  const plan=[];L.waves.forEach((wv,wi)=>wv.forEach((a,k)=>plan.push({w:wi,az:a[0]*D2R,el:a[1]*D2R,t:(wi*wv.length+k)})));
+  $('bPlayStop').hidden=true;const rk=[];let wave=-1,hit=false,hitWave=99,step=0,fired=0,next=Math.round(1.2/PDT),lastT=0;
+  const launch=pl=>{const d=new THREE.Vector3(Math.cos(pl.el)*Math.cos(pl.az),Math.sin(pl.el),Math.cos(pl.el)*Math.sin(pl.az)),start=DC.clone().addScaledVector(d,13),aim=DC.clone().add(new THREE.Vector3((rand()-.5)*.6,(rand()-.3)*.6,(rand()-.5)*.6)),v=aim.sub(start).normalize().multiplyScalar(7);
+    const m=addTmp(makeRocket());m.position.copy(start);m.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),v.clone().normalize());rk.push({m,v,alive:true,w:pl.w});tone([[300,0,.5,900]],'sawtooth',.04)};
+  while(true){await nextFrame();W.step(SPF);step+=SPF;W.sync();const dt=SPF*PDT;
+    if(fired<plan.length&&step>=next){const pl=plan[fired];if(pl.w!==wave){wave=pl.w;toast('ระลอกที่ '+(wave+1)+'!')}launch(pl);fired++;next=step+Math.round((L.gap||1.1)/PDT)}
+    for(const r of rk){if(!r.alive)continue;const a=r.m.position.clone(),b=a.clone().addScaledVector(r.v,dt),dir=b.clone().sub(a),len=dir.length();ray.set(a,dir.normalize());ray.far=len;
+      const h=ray.intersectObjects(W.items.filter(i=>i.alive).map(i=>i.m),false)[0];ray.far=Infinity;const dDoll=b.distanceTo(DC)<.45,ground=b.y<=.02;
+      if(h||dDoll||ground){r.alive=false;missionG.remove(r.m);const p=h?h.point:b;boom(p);W.blast(p,1.6,L.J||6,L.D||1.4);
+        const near=p.distanceTo(DC)<1.1&&!W.blocked(p,DC);if((dDoll||near)&&!hit){hit=true;hitWave=r.w;dollMat.color.set(0x2a1d16);dollHead.color.set(0x3a2a20);toast('โดนตุ๊กตา!');SFX.bad()}}
+      else r.m.position.copy(b)}
+    if(fired>=plan.length&&rk.every(r=>!r.alive)){if(!lastT)lastT=step;if(step-lastT>Math.round(2.5/PDT))break}
+    hud('จรวดลูกที่ '+Math.min(fired,plan.length)+' / '+plan.length+(hit?' · ตุ๊กตาโดนแล้ว':' · ตุ๊กตาปลอดภัย'))}
+  hud('');const lost=W.items.filter(i=>!i.alive).length;return{hit,hitWave:hit?hitWave:L.waves.length,lost,total:W.items.length,cost:matStats(voxels(mine)).cost}}
+async function bombRun(L,mine){const S=await makeBoatWorld(mine);if(!S)return null;const water=oceanOn();S.sync();missionDirty=true;stage.classList.add('storm');hemi.intensity*=.6;
+  const rand=rng(11),SPF=RM?6:3,alive=mine.map(()=>true),holes=mine.filter(s=>s.h),hp=mine.map(s=>{if(s.h)return 0;const V=voxels([s,...holes]);return V.size*V3*(TOUGH[s.m]||1)*2.4}),hp0=hp.slice(),cols=boatSlots(S);
+  $('bPlayStop').hidden=true;const plan=[];L.bombs.forEach((n,wi)=>{for(let k=0;k<n;k++)plan.push(wi)});const bs=[];let step=0,fired=0,next=Math.round((1.3+L.load*.4+1.2)/PDT),dropped=0,dnext=Math.round(1.3/PDT),fail='',failWave=99,wave=-1,lastT=0;
+  const blast=p=>{let ch=false;group.children.forEach((m,i)=>{if(!alive[i]||mine[i].h)return;const bb=unionBox([m]),d=bb.clampPoint(p,new THREE.Vector3()).distanceTo(p);if(d>1.3)return;const k=1-d/1.3;hp[i]-=(L.D||1.5)*k*k;
+      if(hp[i]<=0){alive[i]=false;shatter(m,12);m.visible=false;ch=true}else if(hp[i]<hp0[i]*.5&&m.material.color)m.material.color.multiplyScalar(.85)});
+    if(ch){const rest=mine.filter((s,i)=>alive[i]);S.rebuild(rest);toast('เรือโดนระเบิดจนพัง!')}
+    const C=CANNON,b=S.body,dir=new THREE.Vector3(b.position.x,b.position.y,b.position.z).sub(p);const dl=dir.length();if(dl<3){dir.normalize();const J=(L.J||5)*(1-dl/3);b.applyImpulse(new C.Vec3(dir.x*J,Math.abs(dir.y)*J*.3,dir.z*J),new C.Vec3(p.x,p.y,p.z))}
+    S.crates.forEach(c=>{const d=new THREE.Vector3(c.b.position.x,c.b.position.y,c.b.position.z).sub(p),l=d.length();if(l<1.6){d.normalize();c.b.applyImpulse(new C.Vec3(d.x*1.2,1.2,d.z*1.2),c.b.position)}})};
+  while(true){await nextFrame();S.step(SPF);step+=SPF;S.sync();const dt=SPF*PDT;
+    if(dropped<L.load&&step>=dnext){const[x,z]=cols[dropped%cols.length],w=S.toWorld(x,S.H.hi[1]+.4,z);S.drop(w[0],Math.max(w[1],WL+1),w[2]);dropped++;dnext=step+Math.round(.4/PDT)}
+    if(!fail&&fired<plan.length&&step>=next){const wi=plan[fired];if(wi!==wave){wave=wi;toast('ระลอกที่ '+(wave+1)+'!')}const H=S.H,P=S.body.position,tx=P.x+(rand()-.5)*(H.hi[0]-H.lo[0])*1.1,tz=P.z+(rand()-.5)*(H.hi[2]-H.lo[2])*1.1,
+      m=addTmp(new THREE.Mesh(new THREE.SphereGeometry(.22,14,10),new THREE.MeshStandardMaterial({color:0x222222,metalness:.5,roughness:.4})));m.position.set(tx+(rand()-.5)*3,13,tz+(rand()-.5)*3);bs.push({m,v:new THREE.Vector3(tx,P.y,tz).sub(m.position).normalize().multiplyScalar(10),alive:true});tone([[900,0,.6,300]],'sine',.05);fired++;next=step+Math.round((L.gap||1.2)/PDT)}
+    for(const r of bs){if(!r.alive)continue;const a=r.m.position.clone(),b=a.clone().addScaledVector(r.v,dt),dir=b.clone().sub(a),len=dir.length();ray.set(a,dir.normalize());ray.far=len;const h=ray.intersectObjects(group.children.filter((m,i)=>alive[i]&&m.visible),false)[0];ray.far=Infinity;
+      if(h){r.alive=false;missionG.remove(r.m);boom(h.point);blast(h.point)}else if(b.y<=S.wl(b.x,b.z,S.t)){r.alive=false;missionG.remove(r.m);const sp=h?h.point:b;boom(new THREE.Vector3(sp.x,WL,sp.z));blast(new THREE.Vector3(sp.x,WL-.2,sp.z))}else r.m.position.copy(b)}
+    if(!fail){const h=S.dead?'sunk':S.health();if(h&&step>Math.round(1/PDT)){fail=h;failWave=Math.max(0,wave);failToast(h)}}
+    if((fail&&bs.every(r=>!r.alive))||(fired>=plan.length&&bs.every(r=>!r.alive))){if(!lastT)lastT=step;if(step-lastT>Math.round(2.5/PDT))break}
+    hud('ระเบิดลูกที่ '+fired+' / '+plan.length+' · กล่องบนเรือ: '+S.onboard()+(fail?' · เรือเสียหายหนัก':''))}
+  hud('');return{fail,failWave:fail?failWave:L.bombs.length,onboard:fail?0:S.onboard(),broken:alive.filter((a,i)=>!a&&!mine[i].h).length,cost:matStats(voxels(mine)).cost}}
 function endMission(){testing=false;if(play)play.stop=true;hud('');island.visible=!GAP;missionG.children.forEach(o=>o.visible=true);group.position.set(0,0,0);group.rotation.set(0,0,0);if(dollMat)dollMat.color.set(0xff8fb1);if(dollHead)dollHead.color.set(0xffd9b8);
   if(veh){veh.position.set(-GAP/2-2.6,0,0);veh.rotation.set(0,0,0)}stage.classList.remove('hot','storm');sun.position.copy(SUN0);sun.color.set(0xffffff);hemi.color.set(0xffffff);theme();
   missionG.children.filter(o=>o.userData.tmp).forEach(o=>missionG.remove(o));document.querySelectorAll('#bCheck,#tools,#hotbar,#bPlay').forEach(e=>e.style.pointerEvents='');
@@ -828,7 +894,17 @@ async function runMission(){const L=LV[lv],mine=solidSpecs();if(!mine.some(s=>!s
   setSel([]);setTool('build',true);ghost.visible=false;testing=true;if(L.type==='boat')missionDirty=true;document.querySelectorAll('#bCheck,#tools,#hotbar').forEach(e=>e.style.pointerEvents='none');
   let st=0,big='',title='',msg='',rows=[];
   try{
-  if(L.type==='boat'&&L.mode==='sail'){$('ovRes').hidden=true;const r=await sailRun(L,mine);if(!r)throw 0;const over=r.cost>L.budget+1e-6,T=r.fin;
+  if(L.type==='rocket'){$('ovRes').hidden=true;const r=await rocketRun(L,mine);const over=r.cost>L.budget+1e-6,n=L.waves.length;st=r.hitWave;if(over&&st===3)st=2;
+    big=r.hit?'โดนที่ระลอก '+(r.hitWave+1):'รอดครบ!';const lostTxt=r.lost+' / '+r.total+' ชิ้น';
+    title=!r.hit?(over?'ตุ๊กตารอด แต่ใช้งบเกิน '+L.budget:'บังเกอร์สุดแกร่ง! ตุ๊กตารอดครบ '+n+' ระลอก'):'จรวดทะลุเข้ามาโดนตุ๊กตาที่ระลอก '+(r.hitWave+1);
+    msg=!r.hit?'บังเกอร์ที่หนา ปิดทุกด้านรวมทั้งด้านบน และใช้วัสดุแข็ง จะทนจรวดได้ดี':'ดูว่าจรวดมาจากทางไหนแล้วเสริมด้านนั้นให้หนาขึ้น อย่าลืมหลังคา เพราะมีจรวดมาจากฟ้า หินกับเหล็กทนกว่าไม้';
+    rows=[['รอดได้',Math.min(r.hitWave,n)+' / '+n+' ระลอก'],['ชิ้นที่แตก',lostTxt],['งบที่ใช้',(Math.round(r.cost*2)/2)+' / '+L.budget+' เหรียญ']]}
+  else if(L.type==='boat'&&L.mode==='bomb'){$('ovRes').hidden=true;const r=await bombRun(L,mine);if(!r)throw 0;const over=r.cost>L.budget+1e-6,n=L.bombs.length,k=r.onboard;st=r.fail?0:k>=L.need[2]?3:k>=L.need[1]?2:k>=L.need[0]?1:0;if(over&&st===3)st=2;
+    big=r.fail?'จมที่ระลอก '+(r.failWave+1):k+' กล่อง';const why={capsize:'เรือคว่ำ',swamp:'น้ำทะลักเข้าเรือ',sunk:'เรือจม'}[r.fail]||'';
+    title=!r.fail?(over?'เรือรอด แต่ใช้งบเกิน '+L.budget:st===3?'เรือรบสุดแกร่ง! ของไม่หายเลย':st?'เรือรอด แต่กล่องหายไปบ้าง':'เรือรอด แต่กล่องกระเด็นตกน้ำเกือบหมด'):why+'ที่ระลอก '+(r.failWave+1);
+    msg=!r.fail?(st===3?'ผนังหนาและท้องเรือกว้างช่วยให้เรือทนระเบิดและไม่คว่ำ':'ผนังแตกทำให้กล่องหลุดออกไป ลองทำผนังให้หนาขึ้น ใช้หินหรือเหล็กบางส่วน หรือทำเรือให้กว้างขึ้น'):r.fail==='capsize'?'แรงระเบิดทำเรือพลิก ลองทำเรือให้กว้างและเตี้ยลง':'ผนังเรือแตกจนน้ำเข้า ลองทำผนังให้หนาขึ้นหรือใช้วัสดุแข็ง เช่น เหล็ก (แต่หนัก ต้องทำเรือให้ใหญ่พอจะลอย)';
+    rows=[['รอดได้',Math.min(r.failWave,n)+' / '+n+' ระลอก'],['ชิ้นที่แตก',r.broken+' ชิ้น'],['กล่องที่เหลือ',r.onboard+' / '+L.load],['งบที่ใช้',(Math.round(r.cost*2)/2)+' / '+L.budget+' เหรียญ']]}
+  else if(L.type==='boat'&&L.mode==='sail'){$('ovRes').hidden=true;const r=await sailRun(L,mine);if(!r)throw 0;const over=r.cost>L.budget+1e-6,T=r.fin;
     st=!T?0:over?1:T<=L.need[2]?3:T<=L.need[1]?2:1;big=T?T.toFixed(1)+' วินาที':Math.round(r.dist*100)+'% ของทาง';const why={capsize:'เรือคว่ำ',swamp:'น้ำทะลักเข้าเรือ',sunk:'เรือจม',time:'หมดเวลา'}[r.fail]||'';
     title=!T?'ไปไม่ถึงเส้นชัย ('+why+')':st===3?'เรือใบเร็วสุดยอด!':over?'ถึงเส้นชัย แต่ใช้งบเกิน '+L.budget:'ถึงเส้นชัยแล้ว ลองทำให้เร็วขึ้น';
     msg=r.fail==='capsize'?'ใบเรือสูงไป ลมดันจนคว่ำ ลองถ่วงหินไว้ท้องเรือให้ศูนย์ถ่วงต่ำลง หรือทำเรือให้ยาวขึ้น':r.fail==='time'?'ใบเรือเล็กไป ลมดันได้น้อย ลองทำใบเรือ (แผ่นตั้ง) ให้กว้างและสูงขึ้น':r.fail?'เรือหนักเกินไปจนน้ำเข้า ลองใช้วัสดุเบาลงหรือขอบสูงขึ้น':'ใบใหญ่ไปเร็ว แต่ต้องถ่วงท้องเรือไม่ให้คว่ำ เรือที่จมน้ำน้อยจะแล่นได้เร็วกว่า';
@@ -1061,7 +1137,7 @@ $('lgStart').onclick=()=>{const nm=cleanName($('lgName').value),miss=!lg.room?'�
 $('lgGo').onclick=()=>{lg.stars=null;startAs(student)};$('lgNot').onclick=logout;$('bLogout').onclick=logout;
 if(LOGIN){showWho();showLogin()}else $('ovLogin').hidden=true;
 openLevel(lastLevel());
-window.__t={get R(){return R},makeBoatWorld,hullData,boatAuto,boatPlayStart,playDrop,get play(){return play},get cam(){return cam},boatSim,stormSim,sunSim,bridgeSim,setMat,MATS,matStats,get FLOOR(){return FLOOR},get veh(){return veh},runMission,get testing(){return testing},applyOrient,snapshot,get progNow(){return prog},startAs,logout,get student(){return student},get uid(){return uid},setTool,setBrush,placeBrush,camTo,showDiff,rotateBrush,get tool(){return tool},ghost,get lastHit(){return lastHit},depthMaps,edgesOfMap,tolScore,mapScore,scoreViews,group,addShape,check,openLevel,LV,specOf:specOfLive,voxels,load,push,get sels(){return sels},setSel,rot,toggleHole,SH,prog,clone,groupSel,ungroupSel,units,get ts(){return ts},tc,pivot,afterEdit,unionBox,dropDown,setMulti};
+window.__t={get R(){return R},rocketRun,bombRun,makeBoatWorld,hullData,boatAuto,boatPlayStart,playDrop,get play(){return play},get cam(){return cam},boatSim,stormSim,sunSim,bridgeSim,setMat,MATS,matStats,get FLOOR(){return FLOOR},get veh(){return veh},runMission,get testing(){return testing},applyOrient,snapshot,get progNow(){return prog},startAs,logout,get student(){return student},get uid(){return uid},setTool,setBrush,placeBrush,camTo,showDiff,rotateBrush,get tool(){return tool},ghost,get lastHit(){return lastHit},depthMaps,edgesOfMap,tolScore,mapScore,scoreViews,group,addShape,check,openLevel,LV,specOf:specOfLive,voxels,load,push,get sels(){return sels},setSel,rot,toggleHole,SH,prog,clone,groupSel,ungroupSel,units,get ts(){return ts},tc,pivot,afterEdit,unionBox,dropDown,setMulti};
 }
 </script>
 </body>
