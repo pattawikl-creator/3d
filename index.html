@@ -868,10 +868,10 @@ async function runMission(){const L=LV[lv],mine=solidSpecs();if(!mine.some(s=>!s
     const gp=[];for(let i=0;i<60;i++){const a=Math.random()*Math.PI*2,rad=1.2+Math.random()*6.6;gp.push({p:new THREE.Vector3(Math.cos(a)*rad,.05,Math.sin(a)*rad),on:null})}
     const fires=addTmp(new THREE.Group()),flick=()=>{const t=performance.now()/90;fires.children.concat(df.children).forEach((f,i)=>{f.children[0].scale.set(.45*(1+.15*Math.cos(t*1.3+i)),.8*(1+.3*Math.sin(t+i*1.7)),1)})};
     let heat=0;const PINK=new THREE.Color(0xff8fb1),BURN=new THREE.Color(0xd62a10);
-    for(let i=0;i<SUN_T.length;i++){const a=SUN_T[Math.max(0,i-1)],b=SUN_T[i];await tween(i?560:300,p=>{place(a+(b-a)*p);flick()});
+    for(let i=0;i<SUN_T.length;i++){const a=SUN_T[Math.max(0,i-1)],b=SUN_T[i];await tween(i?1150:500,p=>{place(a+(b-a)*p);flick()});
       const e=r.per[i];heat+=e;dollMat.color.lerpColors(PINK,BURN,Math.min(1,heat/3.6));df.visible=e>.12;df.scale.setScalar(.6+e*1.4);if(e>.12)tone([[180+Math.random()*80,0,.25,60]],'sawtooth',.035);
       const d=sunDir(b);gp.forEach(g=>{if(!g.on&&Math.random()<.45&&r.free(g.p,d)){const f=mkF(1.2+Math.random()*.8);f.position.copy(g.p).add(new THREE.Vector3(0,.25,0));fires.add(f);g.on=f}})}
-    await tween(500,flick);const burned=r.shade<.6;if(burned){dollMat.color.set(0x2a1d16);dollHead.color.set(0x3a2a20);SFX.bad()}
+    await tween(1200,flick);const burned=r.shade<.6;if(burned){dollMat.color.set(0x2a1d16);dollHead.color.set(0x3a2a20);SFX.bad()}
     const inB=r.cost<=L.budget+1e-6,vOk=r.view>=.6;st=r.overlap||burned?0:(r.shade>=.995&&vOk&&inB)?3:(r.shade>=.9&&vOk)?2:1;
     const wi=r.per.indexOf(Math.max(...r.per)),tn=wi<3?'ช่วงเช้า':wi<6?'ช่วงเที่ยง':'ช่วงเย็น';
     big=r.overlap?'ทับตุ๊กตา':Math.round(r.shade*100)+'% ร่ม';
@@ -882,7 +882,7 @@ async function runMission(){const L=LV[lv],mine=solidSpecs();if(!mine.some(s=>!s
     const sy=x=>{if(x<=-h||x>=h)return 0;const i=Math.floor((x+h)/VOX);return r.surf[Math.min(i,r.surf.length-1)]??r.surf[r.surf.length-1]??0};
     const ms=group.children.map(m=>{const c=unionBox([m]).getCenter(new THREE.Vector3());return{m,y:m.position.y,cx:c.x,si:r.spans.findIndex(s=>c.x>s.a-1e-3&&c.x<s.b+1e-3)}});
     const stopX=r.ok?x1:Math.max(x0,Math.min(x1,r.at-(r.fail==='step'||r.fail==='head'?.9:0)));let vy=0;
-    await tween(Math.max(1400,(stopX-x0)*380),p=>{const x=x0+(stopX-x0)*p;let sag=0;const si=r.spans.findIndex(s=>x>s.a&&x<s.b);
+    toast('ออกตัว!');await tween(900,()=>{});await tween(Math.max(3000,(stopX-x0)*800),p=>{const x=x0+(stopX-x0)*p;let sag=0;const si=r.spans.findIndex(s=>x>s.a&&x<s.b);
       ms.forEach(o=>{if(o.si<0||o.si!==si){o.m.position.y=o.y;return}const s=r.spans[si],k=Math.min(.35,.1/Math.max(.25,s.r))*Math.sin(Math.PI*(x-s.a)/s.L)*Math.sin(Math.PI*Math.min(1,Math.max(0,(o.cx-s.a)/s.L)));o.m.position.y=o.y-k;if(Math.abs(o.cx-x)<.6)sag=Math.max(sag,k)});
       vy=Math.max(-.6,sy(x)-sag);v.position.set(x,vy,0)});
     if(r.fail==='hole'){toast('ตกเหว!');await tween(900,p=>{v.position.y=vy+(FLOOR-vy)*p*p;v.rotation.z=-1.1*p});SFX.bad()}
