@@ -146,6 +146,7 @@ header{padding:8px 10px;gap:6px 8px}header h1{font-size:18px}header .lv{font-siz
 .mrow button i,.minfo i{width:22px;height:22px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.15);background-size:cover}
 .mrow button.on{background:#fff7dc;border-color:#e0a800;outline:2px solid #ffc93c}
 .minfo{display:grid;gap:6px}.minfo div{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35}.minfo b{font-weight:600}.minfo small{color:var(--mute);display:block}
+#stage.storm{background:linear-gradient(#1c2333,#3a4660 60%,#5b6780)!important}
 #stage.hot{background:linear-gradient(#ff8a2a,#ffc65c 60%,#fff0c2)!important}
 @media(prefers-reduced-motion:reduce){.bs span.y,.shake{animation:none}#toast{transition:none}}
 </style>
@@ -607,7 +608,7 @@ const tutRefresh=()=>{if(ts>=0&&ts<TUT.length)tutShow()};
 
 /* ---------- ภารกิจออกแบบ (คำนวณจากรูปทรง ไม่ใช้ระบบฟิสิกส์) ---------- */
 let testing=false;const missionG=new THREE.Group();scene.add(missionG);
-const VOX=.25,V3=VOX**3,RHO_BOAT=.5,CRATE=.5,RHO_HOUSE=1,QW=.3,MU=1,DOLL={x0:-.5,x1:.5,z0:-.5,z1:.5,y1:1.5};
+const VOX=.25,V3=VOX**3,RHO_BOAT=.5,CRATE=.5,RHO_HOUSE=1,QW=.4,MU=1,DOLL={x0:-.5,x1:.5,z0:-.5,z1:.5,y1:1.5};
 const sleep=ms=>new Promise(r=>setTimeout(r,RM?ms*.2:ms));
 const tween=(ms,f)=>new Promise(res=>{ms=RM?ms*.2:ms;const t0=performance.now();(function st(now){const p=Math.min(1,(now-t0)/ms);f(p);if(p<1)requestAnimationFrame(st);else res()})(t0)});
 function solidSpecs(){return group.children.map(specOfLive)}
@@ -818,7 +819,7 @@ function playDrop(cx,cy){if(!play)return;rayAt(cx,cy);const S=play.S;if(S.crates
   if(h)p=h.point;else{const t=(WL-ray.ray.origin.y)/ray.ray.direction.y;if(!(t>0))return;p=ray.ray.origin.clone().addScaledVector(ray.ray.direction,t)}
   const top=S.toWorld(0,S.H.hi[1],0)[1];S.drop(p.x,Math.max(top,p.y)+1.1,p.z)}
 function endMission(){testing=false;if(play)play.stop=true;hud('');island.visible=!GAP;missionG.children.forEach(o=>o.visible=true);group.position.set(0,0,0);group.rotation.set(0,0,0);if(dollMat)dollMat.color.set(0xff8fb1);if(dollHead)dollHead.color.set(0xffd9b8);
-  if(veh){veh.position.set(-GAP/2-2.6,0,0);veh.rotation.set(0,0,0)}stage.classList.remove('hot');sun.position.copy(SUN0);sun.color.set(0xffffff);hemi.color.set(0xffffff);theme();
+  if(veh){veh.position.set(-GAP/2-2.6,0,0);veh.rotation.set(0,0,0)}stage.classList.remove('hot','storm');sun.position.copy(SUN0);sun.color.set(0xffffff);hemi.color.set(0xffffff);theme();
   missionG.children.filter(o=>o.userData.tmp).forEach(o=>missionG.remove(o));document.querySelectorAll('#bCheck,#tools,#hotbar,#bPlay').forEach(e=>e.style.pointerEvents='');
   if(missionDirty){missionDirty=false;if(hist[hi])load(hist[hi])}}
 function addTmp(o){o.userData.tmp=true;o.raycast=()=>{};missionG.add(o);return o}
@@ -838,15 +839,19 @@ async function runMission(){const L=LV[lv],mine=solidSpecs();if(!mine.some(s=>!s
     msg=over?'ลดจำนวนบล็อกลงให้ใช้งบไม่เกิน '+L.budget+' เหรียญ':r.fail==='capsize'?(L.mode==='heavy'?'ของหนักลงฝั่งเดียว เรือเลยเอียงจนคว่ำ ลองทำเรือให้กว้างขึ้น เรือยิ่งกว้างยิ่งทรงตัวดี':'เรือแคบหรือสูงไป ลองทำท้องเรือให้กว้างและเตี้ยลง'):r.fail==='swamp'||r.fail==='sunk'?'น้ำล้นขอบเรือ ลองทำขอบให้สูงขึ้น หรือใช้วัสดุที่เบากว่า':L.mode==='wave'&&k<L.load?'คลื่นทำให้กล่องไถลตกน้ำ ลองทำขอบสูงขึ้น หรือทำผนังกั้นแบ่งช่องในเรือ':r.fail==='full'?'สินค้ากองจนหล่นออก ลองทำท้องเรือให้กว้างขึ้นหรือขอบสูงขึ้น':'เคล็ดลับ: เรืออ่างที่ขอบสูงและตรงกลางกลวง แทนที่น้ำได้มาก';
     rows=[[L.mode==='heavy'?'น้ำหนักที่บรรทุก':L.mode==='wave'?'กล่องที่เหลือหลังคลื่น':'บรรทุกได้',k+u+(L.mode==='wave'?' จาก '+L.load:'')],['จบเพราะ',why||'-'],['งบที่ใช้',(Math.round(r.cost*2)/2)+' / '+L.budget+' เหรียญ'],['ดาว 1/2/3 ต้องได้',L.need.join(' / ')+u]];if(L.mode==='wave')rows.splice(1,0,['ผ่านคลื่น',(r.passed||[]).length+' / '+L.waves.length+' ระดับ'])}
   if(L.type==='storm'){const r=stormSim(mine);if(r.empty)throw 0;
-    const drops=addTmp(new THREE.Group()),dm=new THREE.LineBasicMaterial({color:0x9fd3ff,transparent:true,opacity:.8}),pos=[];for(let i=0;i<260;i++){const x=(Math.random()-.5)*12,z=(Math.random()-.5)*12,y=Math.random()*8+2;pos.push(x,y,z,x,y-.35,z)}
+    stage.classList.add('storm');hemi.intensity*=.45;sun.intensity*=.35;const H0=hemi.intensity;let bolt=0;
+    const flash=()=>{if(Math.random()<.012){bolt=1;tone([[90,0,.5,.6],[60,.1,.7,.5]],'sawtooth',.12)}bolt*=.86;hemi.intensity=H0+bolt*3};
+    const drops=addTmp(new THREE.Group()),dm=new THREE.LineBasicMaterial({color:0xb8dcff,transparent:true,opacity:.75}),pos=[];for(let i=0;i<700;i++){const x=(Math.random()-.5)*16,z=(Math.random()-.5)*14,y=Math.random()*8+2;pos.push(x,y,z,x-.25,y-.5,z)}
     const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));drops.add(new THREE.LineSegments(dg,dm));
-    await tween(1600,p=>{drops.position.y=-((p*14)%8)});
+    toast('ฝนตกหนัก!');await tween(2600,p=>{drops.position.y=-((p*22)%8);drops.position.x=((p*8)%3);flash()});
     if(!r.overlap&&r.rain<1){dollMat.color.set(0x5b8cff)}
-    let tip=0;if(!r.overlap&&r.rain>=1){const streak=addTmp(new THREE.Group()),sm=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.85}),sp=[];for(let i=0;i<70;i++){const y=Math.random()*5+.2,z=(Math.random()-.5)*10,x=Math.random()*12-2;sp.push(x,y,z,x+1.2,y,z)}
+    let tip=0;if(!r.overlap&&r.rain>=1){const streak=addTmp(new THREE.Group()),sm=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.9}),sp=[];for(let i=0;i<220;i++){const y=Math.random()*6+.1,z=(Math.random()-.5)*14,x=Math.random()*16-4;sp.push(x,y,z,x+1.6,y,z)}
       const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));streak.add(new THREE.LineSegments(sg,sm));
-      for(let lvW=1;lvW<=5;lvW++){toast('ลมพายุระดับ '+lvW);const failHere=lvW>r.surv;const amp=failHere?0:Math.min(.08,.08*r.ratio(lvW));
-        await tween(800,p=>{streak.position.x=-((p*(6+lvW*3))%6);tiltAbout(r.pivot,amp*Math.sin(p*Math.PI*4))});
-        if(failHere){if(r.fail==='topple')await tween(900,p=>tiltAbout(r.pivot,1.35*p*p));else await tween(900,p=>{group.position.x=-4*p*p});SFX.bad();break}}
+      const deb=addTmp(new THREE.Group()),dgeo=new THREE.BoxGeometry(.12,.04,.18),dmats=[0x5aa84a,0x8d5a3b,0xc9a36b].map(c=>new THREE.MeshStandardMaterial({color:c}));for(let i=0;i<60;i++){const m=new THREE.Mesh(dgeo,dmats[i%3]);m.position.set(Math.random()*18-6,Math.random()*5+.2,(Math.random()-.5)*12);m.userData.s=.6+Math.random();deb.add(m)}
+      const NAMES=['ลมแรง','ลมพายุ','พายุโซนร้อน','ไต้ฝุ่น','ซูเปอร์ไต้ฝุ่น'];
+      for(let lvW=1;lvW<=5;lvW++){toast('ระดับ '+lvW+': '+NAMES[lvW-1]+'!');tone([[120+lvW*30,0,.6,.5]],'sawtooth',.05);const failHere=lvW>r.surv;const amp=failHere?0:Math.min(.12,.12*r.ratio(lvW));
+        await tween(1700,p=>{streak.position.x=-((p*(10+lvW*6))%8);deb.children.forEach(m=>{m.position.x-=.04*lvW*m.userData.s;m.rotation.x+=.2;m.rotation.z+=.15;if(m.position.x<-9)m.position.x=9});drops.position.y=-((p*22)%8);tiltAbout(r.pivot,amp*Math.sin(p*Math.PI*(6+lvW))+amp*.4*Math.sin(p*Math.PI*17));flash()});
+        if(failHere){if(r.fail==='topple')await tween(1100,p=>{tiltAbout(r.pivot,1.45*p*p);flash()});else await tween(1100,p=>{group.position.x=-6*p*p;flash()});SFX.bad();break}}
       group.position.set(0,0,0);group.rotation.set(0,0,0);if(r.surv>=5)SFX.win()}
     const inB=r.mat<=L.budget+1e-6,winOk=r.wind>=1;st=r.overlap||r.rain<1?0:(winOk&&r.surv>=5&&inB)?3:(winOk&&r.surv>=3)?2:1;
     big=r.overlap?'ทับตุ๊กตา':r.rain<1?'ฝนโดน':'ลมระดับ '+r.surv;
