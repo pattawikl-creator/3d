@@ -338,9 +338,12 @@ const LV=[
  {id:'rocket',sn:'จรวด',n:'จรวด',s:[B([0,.5,0],[2,1,2],'#ef476f'),X('cyl',[0,2.5,0],[1,3,1],0,'#dfe6ee'),X('cone',[0,4.5,0],[1,1,1],0,'#ef476f')]},
  {id:'br1',sn:'สะพานคน',n:'ภารกิจ: สะพานคนเดิน',type:'bridge',gap:4,veh:'person',lane:1,hv:1.6,W:1,budget:8,rail:true,s:[],desc:'สร้างสะพานข้ามเหวกว้าง 4 ช่อง ให้คนเดินข้ามได้ ทางเดินต้องเต็มแถบเหลือง และต่างระดับได้ไม่เกินครึ่งช่อง เคล็ดลับ: คลิกที่ผนังหน้าผาตรงขอบ เพื่อต่อพื้นยื่นออกไป',goals:[['★','คนเดินข้ามได้'],['★★','ใช้งบไม่เกิน 8'],['★★★','มีราวกันตกทั้ง 2 ข้าง และใช้งบไม่เกิน 8']]},
  {id:'tree',sn:'ต้นไม้',n:'ต้นไม้',s:[X('cyl',[0,1,0],[1,2,1],0,'#8d5a3b'),X('cone',[0,2.5,0],[2,1,2],0,'#2ec27e')]},
+ {id:'boat2',sn:'ฝ่าคลื่น',n:'ภารกิจ: เรือฝ่าคลื่น',type:'boat',mode:'wave',load:12,waves:[.15,.3,.45],s:[],budget:20,need:[6,9,12],desc:'บรรทุกกล่อง 12 กล่อง แล้วฝ่าคลื่นที่แรงขึ้น 3 ระดับ คลื่นโยกเรือ น้ำซัดข้ามขอบ กล่องไถลตกน้ำได้ เรือต้องขอบสูง ทรงตัวดี และกันกล่องไม่ให้หล่น',goals:[['★','ผ่านคลื่นระดับ 1 เหลือกล่อง 6 กล่องขึ้นไป'],['★★','ผ่านคลื่นระดับ 2 เหลือ 9 กล่องขึ้นไป'],['★★★','ผ่านคลื่นระดับ 3 เหลือครบ 12 กล่อง']]},
  {id:'storm',sn:'พายุ',n:'ภารกิจ: บ้านต้านพายุ',type:'storm',s:[],budget:30,desc:'สร้างบ้านให้ตุ๊กตากลางเกาะ ฝนห้ามโดนตัว และลมพายุจะพัดมาจากด้านขวาแรงขึ้นเรื่อย ๆ บ้านต้องไม่ล้ม วัสดุหนักจะต้านลมได้ดี',goals:[['★','หลังคากันฝนได้'],['★★','มีผนังกันลมด้านขวา และต้านลมได้ระดับ 3'],['★★★','ต้านลมได้ระดับ 5 โดยใช้งบไม่เกิน 30']]},
  {id:'br2',sn:'สะพานรถ',n:'ภารกิจ: สะพานรถยนต์',type:'bridge',gap:6,veh:'car',lane:1.5,hv:1.2,W:4,budget:12,b3:7,s:[],desc:'เหวกว้าง 6 ช่อง รถยนต์หนักกว่าคน 4 เท่า สะพานช่วงยาวจะแอ่นแล้วหัก ลองทำพื้นให้หนา ทำคานด้านข้าง หรือตั้งเสาจากก้นเหว',goals:[['★','รถข้ามได้'],['★★','ใช้งบไม่เกิน 12'],['★★★','ใช้งบไม่เกิน 7']]},
- {id:'br3',sn:'รถถัง',n:'ภารกิจ: สะพานรถถัง',type:'bridge',gap:8,veh:'tank',lane:2,hv:1.5,W:15,budget:30,b3:22,s:[],desc:'รถถังหนัก 15 เท่าของคน กว้าง 2 ช่อง เหวกว้าง 8 ช่อง ต้องมีเสาตั้งจากก้นเหว เลือกวัสดุให้ถูกที่ หินทนแรงกด ไม้กับเหล็กทนการดัด',goals:[['★','รถถังข้ามได้'],['★★','ใช้งบไม่เกิน 30'],['★★★','ใช้งบไม่เกิน 22']]}
+ {id:'boat3',sn:'ของหนัก',n:'ภารกิจ: สินค้าหนักไม่เท่ากัน',type:'boat',mode:'heavy',s:[],budget:20,need:[120,200,260],desc:'มีทั้งกล่อง (10 กก.) และก้อนหิน (30 กก.) และจะหย่อนลงเยื้องไปฝั่งขวาก่อน เรือที่แคบจะเอียงจนคว่ำ ต้องคิดเรื่องสมดุล',goals:[['★','บรรทุกได้ 120 กก. ขึ้นไป'],['★★','200 กก. ขึ้นไป'],['★★★','260 กก. ขึ้นไป']]},
+ {id:'br3',sn:'รถถัง',n:'ภารกิจ: สะพานรถถัง',type:'bridge',gap:8,veh:'tank',lane:2,hv:1.5,W:15,budget:30,b3:22,s:[],desc:'รถถังหนัก 15 เท่าของคน กว้าง 2 ช่อง เหวกว้าง 8 ช่อง ต้องมีเสาตั้งจากก้นเหว เลือกวัสดุให้ถูกที่ หินทนแรงกด ไม้กับเหล็กทนการดัด',goals:[['★','รถถังข้ามได้'],['★★','ใช้งบไม่เกิน 30'],['★★★','ใช้งบไม่เกิน 22']]},
+ {id:'sail',sn:'เรือใบ',n:'ภารกิจ: เรือใบต้านลม',type:'boat',mode:'sail',wind:3,tmax:40,s:[],budget:25,need:[40,20,10],desc:'ต่อเรือใบให้ลมพาไปถึงเส้นชัย ลมดันทุกชิ้นที่โผล่พ้นน้ำ ยิ่งสูงลมยิ่งแรง และมีลมกระโชกเป็นช่วง ๆ ใบเรือ (แผ่นตั้งสูง) ยิ่งใหญ่ยิ่งเร็ว แต่ถ้าเรือเล็กหรือแคบจะคว่ำ ลองถ่วงหินไว้ท้องเรือ',goals:[['★','ถึงเส้นชัยภายใน 40 วินาที'],['★★','ภายใน 20 วินาที'],['★★★','ภายใน 10 วินาที ใช้งบไม่เกิน 25']]}
 ];
 
 /* ---------- CSG + build ---------- */
@@ -643,7 +646,7 @@ function setupCanyon(L){const h=L.gap/2,Wc=8.5-h,dep=7;FLOOR=-4;GAP=L.gap;island
 function setupMission(L){while(missionG.children.length)missionG.remove(missionG.children[0]);doll=null;veh=null;
   const wasCanyon=!!GAP;FLOOR=0;GAP=0;grounds=[top];island.visible=true;
   if(L.type==='bridge')setupCanyon(L);else if(wasCanyon){cam.position.set(5,9,17);orbit.target.set(0,1,0)}
-  $('mats').hidden=!L.type;$('bPlay').hidden=L.type!=='boat';$('matBox').hidden=!L.type;$('swBox').hidden=!!L.type;updGhostLook();if(!L.type)return;
+  $('mats').hidden=!L.type;$('bPlay').hidden=L.type!=='boat'||L.mode==='sail';$('matBox').hidden=!L.type;$('swBox').hidden=!!L.type;updGhostLook();if(!L.type)return;
   if(L.type==='storm'||L.type==='sun')doll=makeDoll();
   if(L.type==='storm'){const w=labelMesh('← ลมพัดมาจากฝั่งนี้','#16224a',4.4);w.position.set(5.4,.02,4.6);missionG.add(w)}
   if(L.type==='sun'){const P=[];for(let th=SUN_T[0];th<=SUN_T[8]+1e-6;th+=2*D2R)P.push(sunDir(th).multiplyScalar(7.2));const ln=new THREE.Line(new THREE.BufferGeometry().setFromPoints(P),new THREE.LineDashedMaterial({color:0xff8a00,dashSize:.5,gapSize:.35}));ln.computeLineDistances();ln.raycast=()=>{};missionG.add(ln);
@@ -733,28 +736,28 @@ function hullData(specs){const V=voxels(specs);if(!V.size)return null;const G=gr
   return{V,com,mass:M*V3,solid:L(solid),air:L(air),mouth:L(mouth),sBox:boxes(greedy(I,J,K,(i,j,k)=>!!g[id(i,j,k)])),aBox:boxes(greedy(I,J,K,isAir)),
     lo:[mn.x-VOX-com[0],mn.y-com[1],mn.z-VOX-com[2]],hi:[mn.x+(I-1)*VOX-com[0],mn.y+J*VOX-com[1],mn.z+(K-1)*VOX-com[2]],cost:matStats(V).cost}}
 function rotv(q,x,y,z){const ix=q.w*x+q.y*z-q.z*y,iy=q.w*y+q.z*x-q.x*z,iz=q.w*z+q.x*y-q.y*x,iw=-q.x*x-q.y*y-q.z*z;return[ix*q.w+iw*-q.x+iy*-q.z-iz*-q.y,iy*q.w+iw*-q.y+iz*-q.x-ix*-q.z,iz*q.w+iw*-q.z+ix*-q.y-iy*-q.x]}
-async function makeBoatWorld(specs){const C=await physLib(),H=hullData(specs);if(!H)return null;
+async function makeBoatWorld(specs,opt={}){const C=await physLib(),H=hullData(specs);if(!H)return null;const wl=opt.wl||(()=>WL),hd=opt.hd??1.5;
   const world=new C.World({gravity:new C.Vec3(0,-GRAV,0)});world.solver.iterations=12;world.defaultContactMaterial.friction=.55;world.defaultContactMaterial.restitution=.02;
   const body=new C.Body({mass:H.mass,linearDamping:.25,angularDamping:.55});H.sBox.forEach(b=>body.addShape(new C.Box(new C.Vec3(...b.h)),new C.Vec3(...b.c)));
-  body.position.set(H.com[0],H.com[1]+.35,H.com[2]);body.updateMassProperties();world.addBody(body);
-  const crates=[],cg=new THREE.BoxGeometry(.46,.46,.46),cm=new THREE.MeshStandardMaterial({roughness:.8,map:crateTex()}),cG=addTmp(new THREE.Group());
+  body.position.set(H.com[0]+(opt.x0||0),H.com[1]+.35,H.com[2]);body.updateMassProperties();world.addBody(body);
+  const crates=[],cg=new THREE.BoxGeometry(.46,.46,.46),cm=new THREE.MeshStandardMaterial({roughness:.8,map:crateTex()}),sm=new THREE.MeshStandardMaterial({roughness:1,map:TEX.stone,color:0x8a8f98}),cG=addTmp(new THREE.Group());
   const maskMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,stencilWrite:true,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp}),maskG=addTmp(new THREE.Group());
   H.aBox.forEach(b=>{const m=new THREE.Mesh(new THREE.BoxGeometry(b.h[0]*2,b.h[1]*2,b.h[2]*2),maskMat);m.position.set(...b.c);m.renderOrder=2;maskG.add(m)});
-  let flood=0,t=0;const S={H,body,world,crates,get flood(){return flood},get t(){return t}};
-  const cp=new THREE.Vector3(...H.com);
+  let flood=0,t=0;const S={H,body,world,crates,wl,sub:0,get flood(){return flood},get t(){return t}};
   S.sync=()=>{const q=body.quaternion,p=body.position;group.quaternion.set(q.x,q.y,q.z,q.w);const o=new THREE.Vector3(...H.com).applyQuaternion(group.quaternion);group.position.set(p.x-o.x,p.y-o.y,p.z-o.z);
     maskG.position.set(p.x,p.y,p.z);maskG.quaternion.copy(group.quaternion);maskG.visible=flood<.25;crates.forEach(c=>{c.m.position.copy(c.b.position);c.m.quaternion.copy(c.b.quaternion)})};
-  const buoy=(pts,w)=>{const q=body.quaternion,p=body.position;let F=0,TX=0,TZ=0;for(const a of pts){const v=rotv(q,a[0],a[1],a[2]),s=Math.min(1,Math.max(0,(WL-(p.y+v[1]-VOX/2))/VOX));if(!s)continue;const f=s*w*V3*GRAV;F+=f;TX-=v[2]*f;TZ+=v[0]*f}return[F,TX,TZ]};
-  S.step=n=>{for(let s=0;s<n;s++){const a=buoy(H.solid,1),b=buoy(H.air,1-flood),F=a[0]+b[0];body.force.y+=F;body.torque.x+=a[1]+b[1];body.torque.z+=a[2]+b[2];
-      if(F>0){const k=Math.min(1.5,F/(H.mass*GRAV))*H.mass;body.force.x-=body.velocity.x*k*1.5;body.force.y-=body.velocity.y*k*5;body.force.z-=body.velocity.z*k*1.5;const w=body.angularVelocity,I2=body.inertia;body.torque.x-=w.x*I2.x*k*2.5;body.torque.y-=w.y*I2.y*k;body.torque.z-=w.z*I2.z*k*2.5}
-      if(H.mouth.length){let wet=0;const q=body.quaternion,p=body.position;for(const m of H.mouth)if(p.y+rotv(q,m[0],m[1],m[2])[1]<WL)wet++;if(wet)flood=Math.min(1,flood+PDT*.9*(wet/H.mouth.length+.15))}
-      for(const c of crates){const y=c.b.position.y,s2=Math.min(1,Math.max(0,(WL-(y-.23))/.46));if(s2){c.b.force.y+=s2*.0973*GRAV;c.b.velocity.scale(1-.02*s2,c.b.velocity)}}
-      world.step(PDT);t+=PDT}};
+  const buoy=(pts,w)=>{const q=body.quaternion,p=body.position;let F=0,TX=0,TZ=0,TY=0;for(const a of pts){const v=rotv(q,a[0],a[1],a[2]),x=p.x+v[0],z=p.z+v[2],s=Math.min(1,Math.max(0,(wl(x,z,t)-(p.y+v[1]-VOX/2))/VOX));if(!s)continue;const f=s*w*V3*GRAV;F+=f;TX-=v[2]*f;TZ+=v[0]*f}return[F,TX,TZ]};
+  S.step=n=>{for(let s=0;s<n;s++){const a=buoy(H.solid,1),b=buoy(H.air,1-flood),F=a[0]+b[0];body.force.y+=F;body.torque.x+=a[1]+b[1];body.torque.z+=a[2]+b[2];S.sub=F/(GRAV);
+      if(F>0){const k=Math.min(1.5,F/(H.mass*GRAV))*H.mass;body.force.x-=body.velocity.x*k*hd;body.force.y-=body.velocity.y*k*5;body.force.z-=body.velocity.z*k*1.5;const w=body.angularVelocity,I2=body.inertia;body.torque.x-=w.x*I2.x*k*2.5;body.torque.y-=w.y*I2.y*k*2;body.torque.z-=w.z*I2.z*k*2.5}
+      if(H.mouth.length){let wet=0;const q=body.quaternion,p=body.position;for(const m of H.mouth){const v=rotv(q,m[0],m[1],m[2]);if(p.y+v[1]<wl(p.x+v[0],p.z+v[2],t))wet++}if(wet)flood=Math.min(1,flood+PDT*.9*(wet/H.mouth.length+.15))}
+      for(const c of crates){const P=c.b.position,s2=Math.min(1,Math.max(0,(wl(P.x,P.z,t)-(P.y-.23))/.46));if(s2){c.b.force.y+=s2*.0973*GRAV;c.b.velocity.scale(1-.02*s2,c.b.velocity)}}
+      if(opt.hook)opt.hook(S,t);world.step(PDT);t+=PDT}};
   S.local=v=>{const q=body.quaternion,iq={x:-q.x,y:-q.y,z:-q.z,w:q.w},p=body.position;return rotv(iq,v.x-p.x,v.y-p.y,v.z-p.z)};
   S.toWorld=(x,y,z)=>{const v=rotv(body.quaternion,x,y,z),p=body.position;return[p.x+v[0],p.y+v[1],p.z+v[2]]};
-  S.drop=(x,y,z)=>{const b=new C.Body({mass:CRATE,shape:new C.Box(new C.Vec3(.23,.23,.23)),linearDamping:.05,angularDamping:.2});b.position.set(x,y,z);world.addBody(b);const m=new THREE.Mesh(cg,cm);m.castShadow=true;cG.add(m);crates.push({b,m});m.position.set(x,y,z);SFX.click();return b};
-  S.onboard=()=>{let n=0;for(const c of crates){const l=S.local(c.b.position);if(c.b.position.y>WL-1.2&&l[0]>H.lo[0]-.15&&l[0]<H.hi[0]+.15&&l[2]>H.lo[2]-.15&&l[2]<H.hi[2]+.15&&l[1]>H.lo[1]-.2&&l[1]<H.hi[1]+.4&&c.b.velocity.length()<2.5)n++}return n};
-  S.health=()=>{const q=body.quaternion,up=rotv(q,0,1,0);if(up[1]<Math.cos(55*D2R))return'capsize';if(flood>=.5)return'swamp';let top=-1e9;for(const a of H.solid)top=Math.max(top,body.position.y+rotv(q,a[0],a[1],a[2])[1]);if(top<WL-.05){S.sk=(S.sk||0)+1;if(S.sk>20)return'sunk'}else S.sk=0;return''};
+  S.drop=(x,y,z,heavy)=>{const b=new C.Body({mass:heavy?CRATE*3:CRATE,shape:new C.Box(new C.Vec3(.23,.23,.23)),linearDamping:.05,angularDamping:.2});b.position.set(x,y,z);world.addBody(b);const m=new THREE.Mesh(cg,heavy?sm:cm);m.castShadow=true;cG.add(m);crates.push({b,m,w:heavy?3:1});m.position.set(x,y,z);SFX.click();return b};
+  const isOn=c=>{const l=S.local(c.b.position),P=c.b.position;return P.y>wl(P.x,P.z,t)-1.2&&l[0]>H.lo[0]-.15&&l[0]<H.hi[0]+.15&&l[2]>H.lo[2]-.15&&l[2]<H.hi[2]+.15&&l[1]>H.lo[1]-.2&&l[1]<H.hi[1]+.4&&c.b.velocity.length()<2.5};
+  S.onboard=()=>crates.filter(isOn).length;S.onboardW=()=>crates.filter(isOn).reduce((a,c)=>a+c.w,0);
+  S.health=()=>{const q=body.quaternion,up=rotv(q,0,1,0),p=body.position;if(up[1]<Math.cos(55*D2R))return'capsize';if(flood>=.5)return'swamp';let top=-1e9;for(const a of H.solid)top=Math.max(top,p.y+rotv(q,a[0],a[1],a[2])[1]);if(top<wl(p.x,p.z,t)-.05){S.sk=(S.sk||0)+1;if(S.sk>20)return'sunk'}else S.sk=0;return''};
   return S}
 function boatSlots(S){const H=S.H,cols=[];if(H.air.length){const lowY=Math.min(...H.air.map(a=>a[1])),fl=H.air.filter(a=>Math.abs(a[1]-lowY)<1e-6),set=new Set(fl.map(a=>Math.round(a[0]*8)+','+Math.round(a[2]*8)));
     const xs=fl.map(a=>a[0]),zs=fl.map(a=>a[2]),x0=Math.min(...xs)-VOX/2,x1=Math.max(...xs)+VOX/2,z0=Math.min(...zs)-VOX/2,z1=Math.max(...zs)+VOX/2,nx=Math.max(1,Math.floor((x1-x0)/.5)),nz=Math.max(1,Math.floor((z1-z0)/.5)),ox=x0+((x1-x0)-nx*.5)/2,oz=z0+((z1-z0)-nz*.5)/2;
@@ -762,19 +765,48 @@ function boatSlots(S){const H=S.H,cols=[];if(H.air.length){const lowY=Math.min(.
   if(!cols.length){const nx=Math.max(1,Math.floor((H.hi[0]-H.lo[0]-.5)/.5)),nz=Math.max(1,Math.floor((H.hi[2]-H.lo[2]-.5)/.5));for(let a=0;a<nx;a++)for(let b=0;b<nz;b++)cols.push([(H.lo[0]+H.hi[0])/2+(a-(nx-1)/2)*.5,(H.lo[2]+H.hi[2])/2+(b-(nz-1)/2)*.5])}
   // เรียงจากกลางออกไปขอบ ให้ถ่วงสมดุล
   return cols.sort((p,q)=>Math.hypot(p[0],p[1])-Math.hypot(q[0],q[1]))}
-function oceanOn(){island.visible=false;missionG.children.forEach(o=>{if(!o.userData.tmp)o.visible=false});const w=addTmp(new THREE.Mesh(new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({color:0x1677c9,transparent:true,opacity:.86,roughness:.15,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.KeepStencilOp})));w.rotation.x=-Math.PI/2;w.position.y=WL;w.renderOrder=3;return w}
+function oceanOn(waves){island.visible=false;missionG.children.forEach(o=>{if(!o.userData.tmp)o.visible=false});const w=addTmp(new THREE.Mesh(waves?new THREE.PlaneGeometry(60,60,150,150):new THREE.PlaneGeometry(90,90),new THREE.MeshStandardMaterial({color:0x1677c9,transparent:true,opacity:.86,roughness:.15,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilZPass:THREE.KeepStencilOp})));w.rotation.x=-Math.PI/2;w.position.y=WL;w.renderOrder=3;return w}
+function waveMesh(w,f,t){const a=w.geometry.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,f(a.getX(i),-a.getY(i),t));a.needsUpdate=true;w.geometry.computeVertexNormals()}
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(r));
 function hud(t){const e=$('playBar');e.hidden=!t;if(t)$('playTxt').textContent=t}
-async function boatAuto(L,mine){const S=await makeBoatWorld(mine);if(!S)return null;oceanOn();S.sync();const cols=boatSlots(S),SPF=RM?6:3;
-  let step=0,next=Math.round(1.3/PDT),dropped=0,best=0,fail='',failStep=-1,lastBest=0,quiet=0;$('bPlayStop').hidden=true;
-  while(true){await nextFrame();const sp=SPF+(dropped>20?1:0);S.step(sp);step+=sp;S.sync();
-    if(!fail){const h=S.health();if(h&&step>Math.round(.8/PDT)){fail=h;failStep=step;SFX.bad();toast(h==='capsize'?'เรือคว่ำ!':h==='swamp'?'น้ำทะลักเข้าเรือ!':'เรือจม!')}
-      else{const on=S.onboard();if(on>best)best=on;
-        if(step>=next&&dropped<40){const[x,z]=cols[dropped%cols.length],lay=Math.floor(dropped/cols.length),w=S.toWorld(x,S.H.hi[1]+.4+Math.min(lay,3)*.5,z);S.drop(w[0],Math.max(w[1],WL+1),w[2]);dropped++;next=step+Math.round((dropped<8?.5:.38)/PDT)}
-        if(best>lastBest){lastBest=best;quiet=step}if(dropped-best>=5&&step-quiet>Math.round(1.5/PDT)){fail='full';failStep=step}}
-      hud('กล่องบนเรือ: '+best+(fail?'':' · กำลังหย่อนกล่อง'))}
-    if(fail&&step-failStep>Math.round(2.2/PDT))break;if(!fail&&dropped>=40&&step>next+Math.round(2/PDT)){fail='max';break}}
-  hud('');return{k:best,fail,cost:S.H.cost,flood:S.flood}}
+function failToast(h){SFX.bad();toast(h==='capsize'?'เรือคว่ำ!':h==='swamp'?'น้ำทะลักเข้าเรือ!':'เรือจม!')}
+async function boatAuto(L,mine){const mode=L.mode||'',WAV=L.waves||[.12,.22,.32];let amp=0;const wf=(x,z,t)=>amp?amp*Math.sin(1.2*x-2*t)+amp*.6*Math.sin(1.1*z+1.4*t):0;
+  const S=await makeBoatWorld(mine,mode==='wave'?{wl:wf}:{});if(!S)return null;const water=oceanOn(mode==='wave');S.sync();let cols=boatSlots(S),SPF=RM?6:3;
+  if(mode==='heavy')cols=cols.slice().sort((p,q)=>(q[0]-p[0])||(p[1]-q[1]));   // หย่อนเยื้องไปฝั่งขวาก่อน
+  const MAXN=mode==='wave'?L.load:40,heavyAt=i=>mode==='heavy'&&i%3===1;
+  let step=0,next=Math.round(1.3/PDT),dropped=0,best=0,fail='',failStep=-1,lastBest=0,quiet=0,phase='load',waveStep=0,lvl=0;const passed=[];$('bPlayStop').hidden=true;
+  const score=()=>mode==='heavy'?S.onboardW():S.onboard();
+  while(true){await nextFrame();const sp=SPF+(dropped>20?1:0);S.step(sp);step+=sp;S.sync();if(mode==='wave')waveMesh(water,wf,S.t);
+    if(!fail){const h=S.health();if(h&&step>Math.round(.8/PDT)){fail=h;failStep=step;failToast(h)}
+      else if(phase==='load'){const on=score();if(on>best)best=on;
+        if(step>=next&&dropped<MAXN){const[x,z]=cols[dropped%cols.length],lay=Math.floor(dropped/cols.length),w=S.toWorld(x,S.H.hi[1]+.4+Math.min(lay,3)*.5,z);S.drop(w[0],Math.max(w[1],WL+1),w[2],heavyAt(dropped));dropped++;next=step+Math.round((dropped<8?.5:.38)/PDT)}
+        if(best>lastBest){lastBest=best;quiet=step}
+        if(mode!=='wave'&&dropped-S.onboard()>=5&&step-quiet>Math.round(1.5/PDT)){fail='full';failStep=step}
+        if(mode==='wave'&&dropped>=MAXN&&step>next+Math.round(1.5/PDT)){phase='wave';waveStep=step;lvl=1;amp=WAV[0];toast('คลื่นระดับ 1')}}
+      else if(phase==='wave'){const k=Math.floor((step-waveStep)*PDT/4)+1;if(k!==lvl){passed.push(S.onboard());if(k>WAV.length){phase='done';break}lvl=k;amp=WAV[k-1];toast('คลื่นระดับ '+k);SFX.click()}}
+      hud(mode==='heavy'?'น้ำหนักบนเรือ: '+score()*10+' กก.':phase==='wave'?'คลื่นระดับ '+lvl+' · กล่องบนเรือ: '+score():'กล่องบนเรือ: '+score()+(fail?'':' · กำลังหย่อนกล่อง'))}
+    if(fail&&step-failStep>Math.round(2.2/PDT))break;if(!fail&&mode!=='wave'&&dropped>=40&&step>next+Math.round(2/PDT)){fail='max';break}}
+  const k=mode==='wave'?(fail?0:S.onboard()):mode==='heavy'?best*10:best;hud('');return{k,fail,cost:S.H.cost,flood:S.flood,lvl,loaded:dropped,passed}}
+/* เรือใบ: ลมดันชิ้นที่โผล่พ้นน้ำ แข่งไปเส้นชัย */
+function windFaces(H){const set=new Set(H.solid.map(a=>Math.round(a[0]*8)+','+Math.round(a[1]*8)+','+Math.round(a[2]*8)));return H.solid.filter(a=>!set.has(Math.round((a[0]-VOX)*8)+','+Math.round(a[1]*8)+','+Math.round(a[2]*8)))}
+async function sailRun(L,mine){const X0=-7,X1=7,WP=L.wind||1.5;let windOn=false;const faces=hullData(mine)?windFaces(hullData(mine)):[];
+  const hook=(S,t)=>{const b=S.body,q=b.quaternion,p=b.position;if(windOn){let Fx=0,TY=0,TZ=0,TX=0;const G=1+.5*Math.max(0,Math.sin(t*1.3));for(const a of faces){const v=rotv(q,a[0],a[1],a[2]),hh=p.y+v[1]-WL;if(hh<0)continue;const f=G*WP*VOX*VOX*Math.min(1.8,Math.max(.08,hh/1.5));Fx+=f;TY+=v[2]*f;TZ-=v[1]*f}b.force.x+=Fx;b.torque.y+=TY;b.torque.z+=TZ}
+    const A=Math.pow(Math.max(.01,S.sub),2/3),vx=b.velocity.x,vz=b.velocity.z;b.force.x-=1.6*A*vx*Math.abs(vx);b.force.z-=8*A*vz*Math.abs(vz)};
+  const S=await makeBoatWorld(mine,{x0:X0,hd:0,hook});if(!S)return null;oceanOn();S.sync();$('bPlayStop').hidden=true;
+  const buoyM=c=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.25,.3,.9,12),new THREE.MeshStandardMaterial({color:c}));m.raycast=()=>{};return m};
+  [[X0-1.5,0xffffff],[X1,0xef476f]].forEach(([x,c])=>[-3.5,3.5].forEach(z=>{const m=addTmp(buoyM(c));m.position.set(x,.2,z)}));
+  const fl=addTmp(new THREE.Mesh(new THREE.PlaneGeometry(.15,7),new THREE.MeshBasicMaterial({color:0xef476f,transparent:true,opacity:.8})));fl.rotation.x=-Math.PI/2;fl.position.set(X1,.03,0);
+  const lbl=addTmp(spriteLabel('เส้นชัย','#ef476f','#fff'));lbl.position.set(X1,2,0);
+  const streaks=addTmp(new THREE.Group()),sg=new THREE.PlaneGeometry(1.4,.05),smt=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.7,side:THREE.DoubleSide});for(let i=0;i<40;i++){const m=new THREE.Mesh(sg,smt);m.position.set(-14+Math.random()*28,.4+Math.random()*4,-5+Math.random()*10);streaks.add(m)}
+  const camOff=cam.position.clone().sub(orbit.target),tgt0=orbit.target.clone();let step=0,fail='',failStep=-1,finT=0;const SPF=RM?6:3,TL=L.tmax||40;
+  while(true){await nextFrame();S.step(SPF);step+=SPF;S.sync();const t=S.t,bx=S.body.position.x;
+    if(!windOn&&t>1.2){windOn=true;toast('ลมพัดแล้ว! ไปให้ถึงเส้นชัย')}
+    streaks.children.forEach(m=>{m.position.x+=.12*SPF;if(m.position.x>bx+14)m.position.x=bx-14});
+    orbit.target.set(tgt0.x+(bx-tgt0.x)*.9,tgt0.y,tgt0.z);cam.position.copy(orbit.target).add(camOff);
+    if(!fail&&!finT){const h=S.health();if(h&&t>1){fail=h;failStep=step;failToast(h)}else if(bx>=X1){finT=t-1.2;SFX.win&&SFX.win();toast('ถึงเส้นชัย!')}else if(t-1.2>TL){fail='time';failStep=step}if(fail)S.dist=(bx-X0)/(X1-X0)
+      hud(windOn?'เวลา '+Math.max(0,t-1.2).toFixed(1)+' วินาที · ระยะ '+Math.max(0,Math.round((bx-X0)/(X1-X0)*100))+'%':'เตรียมตัว…')}
+    if((fail||finT)&&step-(failStep>0?failStep:step)>=0&&(finT?t-1.2-finT>1.5:step-failStep>Math.round(2/PDT)))break}
+  orbit.target.copy(tgt0);cam.position.copy(tgt0).add(camOff);hud('');return{fin:finT,fail,cost:S.H.cost,dist:Math.max(0,Math.min(1,S.dist??(S.body.position.x-X0)/(X1-X0)))}}
 async function boatPlayStart(){const L=LV[lv];if(L.type!=='boat'||testing)return;const mine=solidSpecs();if(!mine.some(s=>!s.h&&!SH[s.t].decor))return toast('ยังไม่มีเรือเลย');
   setSel([]);setTool('build',true);ghost.visible=false;testing=true;missionDirty=true;document.querySelectorAll('#bCheck,#tools,#hotbar,#bPlay').forEach(e=>e.style.pointerEvents='none');
   const S=await makeBoatWorld(mine);if(!S){endMission();return}oceanOn();S.sync();play={S,stop:false};$('bPlayStop').hidden=false;
@@ -795,11 +827,16 @@ async function runMission(){const L=LV[lv],mine=solidSpecs();if(!mine.some(s=>!s
   setSel([]);setTool('build',true);ghost.visible=false;testing=true;if(L.type==='boat')missionDirty=true;document.querySelectorAll('#bCheck,#tools,#hotbar').forEach(e=>e.style.pointerEvents='none');
   let st=0,big='',title='',msg='',rows=[];
   try{
-  if(L.type==='boat'){$('ovRes').hidden=true;const r=await boatAuto(L,mine);if(!r)throw 0;const over=r.cost>L.budget+1e-6,k=r.k;
-    st=over?0:k>=L.need[2]?3:k>=L.need[1]?2:k>=L.need[0]?1:0;big=k+' กล่อง';const why={capsize:'เรือคว่ำ',swamp:'น้ำทะลักเข้าเรือจนจม',sunk:'เรือจม',full:'กล่องล้นเรือ',max:'บรรทุกครบ 40 กล่อง (เต็มแบบทดสอบ)'}[r.fail]||'';
-    title=over?'บรรทุกได้ '+k+' กล่อง แต่ใช้งบเกิน '+L.budget:st===3?'เรือบรรทุกเก่งมาก!':k<1?'เรือบรรทุกไม่ได้เลย ('+why+')':st?'ลอยได้แล้ว ลองให้บรรทุกได้มากกว่านี้':'ลอยได้ แต่ยังบรรทุกได้น้อย';
-    msg=over?'ลดจำนวนบล็อกลงให้ใช้งบไม่เกิน '+L.budget+' เหรียญ ลองทำผนังบาง ๆ แล้วเว้นที่ว่างตรงกลาง':r.fail==='capsize'?'เรือแคบหรือสูงไป พอบรรทุกแล้วเอียงจนคว่ำ ลองทำท้องเรือให้กว้างและเตี้ยลง':r.fail==='swamp'||r.fail==='sunk'?'พอหนักขึ้น เรือจมจนน้ำล้นขอบ ลองทำขอบให้สูงขึ้น หรือใช้วัสดุที่เบากว่า':r.fail==='full'?'กล่องกองจนหล่นออก ลองทำท้องเรือให้กว้างขึ้นหรือขอบสูงขึ้น':'เคล็ดลับ: เรือที่เป็นอ่างมีขอบสูง และตรงกลางกลวง จะแทนที่น้ำได้มาก';
-    rows=[['บรรทุกได้',k+' กล่อง'],['จบเพราะ',why||'-'],['งบที่ใช้',(Math.round(r.cost*2)/2)+' / '+L.budget+' เหรียญ'],['ดาว 1/2/3 ต้องได้',L.need.join(' / ')+' กล่อง']]}
+  if(L.type==='boat'&&L.mode==='sail'){$('ovRes').hidden=true;const r=await sailRun(L,mine);if(!r)throw 0;const over=r.cost>L.budget+1e-6,T=r.fin;
+    st=!T?0:over?1:T<=L.need[2]?3:T<=L.need[1]?2:1;big=T?T.toFixed(1)+' วินาที':Math.round(r.dist*100)+'% ของทาง';const why={capsize:'เรือคว่ำ',swamp:'น้ำทะลักเข้าเรือ',sunk:'เรือจม',time:'หมดเวลา'}[r.fail]||'';
+    title=!T?'ไปไม่ถึงเส้นชัย ('+why+')':st===3?'เรือใบเร็วสุดยอด!':over?'ถึงเส้นชัย แต่ใช้งบเกิน '+L.budget:'ถึงเส้นชัยแล้ว ลองทำให้เร็วขึ้น';
+    msg=r.fail==='capsize'?'ใบเรือสูงไป ลมดันจนคว่ำ ลองถ่วงหินไว้ท้องเรือให้ศูนย์ถ่วงต่ำลง หรือทำเรือให้ยาวขึ้น':r.fail==='time'?'ใบเรือเล็กไป ลมดันได้น้อย ลองทำใบเรือ (แผ่นตั้ง) ให้กว้างและสูงขึ้น':r.fail?'เรือหนักเกินไปจนน้ำเข้า ลองใช้วัสดุเบาลงหรือขอบสูงขึ้น':'ใบใหญ่ไปเร็ว แต่ต้องถ่วงท้องเรือไม่ให้คว่ำ เรือที่จมน้ำน้อยจะแล่นได้เร็วกว่า';
+    rows=[['เวลา',T?T.toFixed(1)+' วินาที':'-'],['ไปได้',Math.round(r.dist*100)+'% ของทาง'],['งบที่ใช้',(Math.round(r.cost*2)/2)+' / '+L.budget+' เหรียญ'],['ดาว 1/2/3 ต้องถึงภายใน',L.tmax+' / '+L.need[1]+' / '+L.need[2]+' วินาที']]}
+  else if(L.type==='boat'){$('ovRes').hidden=true;const r=await boatAuto(L,mine);if(!r)throw 0;const over=r.cost>L.budget+1e-6,k=r.k,u=L.mode==='heavy'?' กก.':' กล่อง';
+    if(L.mode==='wave'){st=0;(r.passed||[]).forEach((n,i)=>{if(st===i&&n>=L.need[i])st=i+1});if(over)st=0}else st=over?0:k>=L.need[2]?3:k>=L.need[1]?2:k>=L.need[0]?1:0;big=k+u;const why={capsize:'เรือคว่ำ',swamp:'น้ำทะลักเข้าเรือจนจม',sunk:'เรือจม',full:'สินค้าล้นเรือ',max:'บรรทุกครบ 40 ชิ้น (เต็มแบบทดสอบ)'}[r.fail]||(L.mode==='wave'?'ผ่านคลื่นครบ '+L.waves.length+' ระดับ':'');
+    title=over?'บรรทุกได้ '+k+u+' แต่ใช้งบเกิน '+L.budget:st===3?'เรือบรรทุกเก่งมาก!':k<1?'ไม่เหลือสินค้าบนเรือเลย ('+why+')':st?'ผ่านแล้ว ลองให้ได้มากกว่านี้':'ยังบรรทุกได้น้อย';
+    msg=over?'ลดจำนวนบล็อกลงให้ใช้งบไม่เกิน '+L.budget+' เหรียญ':r.fail==='capsize'?(L.mode==='heavy'?'ของหนักลงฝั่งเดียว เรือเลยเอียงจนคว่ำ ลองทำเรือให้กว้างขึ้น เรือยิ่งกว้างยิ่งทรงตัวดี':'เรือแคบหรือสูงไป ลองทำท้องเรือให้กว้างและเตี้ยลง'):r.fail==='swamp'||r.fail==='sunk'?'น้ำล้นขอบเรือ ลองทำขอบให้สูงขึ้น หรือใช้วัสดุที่เบากว่า':L.mode==='wave'&&k<L.load?'คลื่นทำให้กล่องไถลตกน้ำ ลองทำขอบสูงขึ้น หรือทำผนังกั้นแบ่งช่องในเรือ':r.fail==='full'?'สินค้ากองจนหล่นออก ลองทำท้องเรือให้กว้างขึ้นหรือขอบสูงขึ้น':'เคล็ดลับ: เรืออ่างที่ขอบสูงและตรงกลางกลวง แทนที่น้ำได้มาก';
+    rows=[[L.mode==='heavy'?'น้ำหนักที่บรรทุก':L.mode==='wave'?'กล่องที่เหลือหลังคลื่น':'บรรทุกได้',k+u+(L.mode==='wave'?' จาก '+L.load:'')],['จบเพราะ',why||'-'],['งบที่ใช้',(Math.round(r.cost*2)/2)+' / '+L.budget+' เหรียญ'],['ดาว 1/2/3 ต้องได้',L.need.join(' / ')+u]];if(L.mode==='wave')rows.splice(1,0,['ผ่านคลื่น',(r.passed||[]).length+' / '+L.waves.length+' ระดับ'])}
   if(L.type==='storm'){const r=stormSim(mine);if(r.empty)throw 0;
     const drops=addTmp(new THREE.Group()),dm=new THREE.LineBasicMaterial({color:0x9fd3ff,transparent:true,opacity:.8}),pos=[];for(let i=0;i<260;i++){const x=(Math.random()-.5)*12,z=(Math.random()-.5)*12,y=Math.random()*8+2;pos.push(x,y,z,x,y-.35,z)}
     const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));drops.add(new THREE.LineSegments(dg,dm));
@@ -865,7 +902,7 @@ async function runMission(){const L=LV[lv],mine=solidSpecs();if(!mine.some(s=>!s
 function showMissionResult(st,big,title,msg,rows){$('resPct').textContent=big;$('resStars').innerHTML=[0,1,2].map(i=>'<span class="'+(i<st?'y':'')+'">★</span>').join('');$('resT').textContent=title;$('resMsg').textContent=msg;
   $('cmp').innerHTML='<div class="stats">'+rows.map(([a,b])=>'<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('')+'</div>';
   if(st>(prog.stars[LV[lv].id]||0)){prog.stars[LV[lv].id]=st;store.set('prog',prog)}
-  if(student&&API_URL)api('score',{room:student.room,no:student.no,name:student.name,level:lv,stars:st,pct:0,image:snapshot(st,big),model:hist[hi]||serialize()}).then(r=>toast(r&&r.ok?'ส่งคะแนนและชิ้นงานให้ครูแล้ว':'ส่งไม่สำเร็จ ลองกดทดสอบอีกครั้ง'));
+  if(student&&API_URL)api('score',{room:student.room,no:student.no,name:student.name,level:lv,levelName:LV[lv].n,stars:st,pct:0,image:snapshot(st,big),model:hist[hi]||serialize()}).then(r=>toast(r&&r.ok?'ส่งคะแนนและชิ้นงานให้ครูแล้ว':'ส่งไม่สำเร็จ ลองกดทดสอบอีกครั้ง'));
   const canNext=TEACH||st>0||(prog.stars[LV[lv].id]||0)>0;$('bNext').style.display=lv<LV.length-1?'':'none';$('bNext').disabled=!canNext;$('bNext').textContent=canNext?'ด่านต่อไป':'ได้ 1 ดาวก่อนถึงไปต่อได้';$('bDiff').style.display='none';
   $('ovRes').hidden=false;const card=$('resCard');card.classList.remove('shake');if(st===3){SFX.win();confetti()}else if(st>0)SFX.ok();else{void card.offsetWidth;card.classList.add('shake')}
   header();$('bBack').focus()}
@@ -884,7 +921,7 @@ function snapshot(st,pct){try{if(!group.children.length)return'';const W=640,H=4
 /* ---------- login ---------- */
 let lg={room:null,no:null,stars:null,auto:false};
 const cleanName=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,60);
-function mergeStars(arr){if(!Array.isArray(arr))return;let ch=false;arr.forEach((v,i)=>{v=+v||0;if(i<LV.length&&v>(prog.stars[LV[i].id]||0)){prog.stars[LV[i].id]=v;ch=true}});if(ch){store.set('prog',prog);header()}}
+function mergeStars(arr){if(!arr||typeof arr!=='object')return;let ch=false;const put=(L,v)=>{v=+v||0;if(L&&v>(prog.stars[L.id]||0)){prog.stars[L.id]=v;ch=true}};if(Array.isArray(arr))arr.forEach((v,i)=>put(LV[i],v));else LV.forEach(L=>put(L,arr[L.n]));if(ch){store.set('prog',prog);header()}}
 function showWho(){$('hdWho').hidden=!student;if(student)$('whoTxt').textContent=student.name+' · '+student.room+' เลขที่ '+student.no}
 function renderLogin(){$('lgRoom').innerHTML=ROOMS.map(r=>'<button data-r="'+r+'" class="'+(lg.room===r?'on':'')+'">'+r+'</button>').join('');
   $('lgNo').innerHTML=Array.from({length:MAX_NO},(_,i)=>i+1).map(n=>'<button data-n="'+n+'" class="'+(lg.no===n?'on':'')+'">'+n+'</button>').join('');
@@ -927,7 +964,7 @@ function check(flipped){if(testing)return;clearDiff();if(LV[lv].type)return runM
   const cv=cmp.querySelectorAll('canvas'),a=viewScene(LV[lv].s),b=viewScene(mine);
   ['front','side','top'].forEach((k,i)=>{cv[i].width=cv[i].height=cv[i+3].width=cv[i+3].height=300;drawView(cv[i],a,k);drawView(cv[i+3],b,k)});
   if(st>(prog.stars[LV[lv].id]||0)){prog.stars[LV[lv].id]=st;store.set('prog',prog)}
-  if(student&&API_URL)api('score',{room:student.room,no:student.no,name:student.name,level:lv,stars:st,pct,image:snapshot(st,pct+'%'),model:JSON.stringify(mine)}).then(r=>toast(r&&r.ok?'ส่งคะแนนและชิ้นงานให้ครูแล้ว':'ส่งไม่สำเร็จ ลองกดตรวจอีกครั้ง'));
+  if(student&&API_URL)api('score',{room:student.room,no:student.no,name:student.name,level:lv,levelName:LV[lv].n,stars:st,pct,image:snapshot(st,pct+'%'),model:JSON.stringify(mine)}).then(r=>toast(r&&r.ok?'ส่งคะแนนและชิ้นงานให้ครูแล้ว':'ส่งไม่สำเร็จ ลองกดตรวจอีกครั้ง'));
   const canNext=TEACH||lv===0||st>0||(prog.stars[LV[lv].id]||0)>0;$('bNext').style.display=lv<LV.length-1?'':'none';$('bNext').disabled=!canNext;$('bNext').textContent=canNext?'ด่านต่อไป':'ได้ 1 ดาวก่อนถึงไปต่อได้';$('bDiff').style.display=st<3?'':'none';tut('check');
   $('ovRes').hidden=false;const card=$('resCard');card.classList.remove('shake');
   if(st===3){SFX.win();confetti()}else if(st>0)SFX.ok();else{SFX.bad();void card.offsetWidth;card.classList.add('shake')}
