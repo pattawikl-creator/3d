@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ห้องออกแบบ 3D</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
@@ -131,47 +131,124 @@ aside h2{font-size:20px}aside h3{font-size:14px;color:var(--mute);font-weight:50
 #toast.show{opacity:1}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:11;width:100%;height:100%}
 @media(max-width:600px){.nogrid{grid-template-columns:repeat(8,minmax(0,1fr))}.who #whoTxt{max-width:140px;overflow:hidden;text-overflow:ellipsis}}
-@media(max-width:900px){.app{grid-template-columns:1fr;height:auto}#stage{height:62vh;order:-1}.plist{width:150px}.coach{left:170px}.abar button{min-width:52px}.tools button{min-width:54px;font-size:12px}.cams button{padding:2px 7px}}
-@media(max-width:700px){
-header{padding:8px 10px;gap:6px 8px}header h1{font-size:18px}header .lv{font-size:13px;padding:1px 10px}header .sp{display:none}
-.score{font-size:13px;padding:2px 10px}header button{min-height:34px;padding:2px 10px;font-size:13px}
-#stage{height:72vh;min-height:520px}
-.plist{left:8px;top:8px;min-width:0;max-width:150px}.plist h3{font-size:13px;padding:6px 10px}
-.cams{right:8px;top:8px;gap:3px}.cams button{min-height:32px;padding:0 9px;font-size:13px}
-.tools{right:8px;top:48px;gap:4px}.tools button{min-width:46px;min-height:46px;padding:4px;font-size:0;gap:0}.tools svg{width:22px;height:22px}
-.coach{left:8px!important;right:62px!important;top:48px;max-width:none;padding:8px 10px;font-size:14px}.coach p{margin:2px 0 6px}
-.hotbar{left:8px;right:8px;bottom:8px;transform:none;max-width:none;padding:6px;gap:5px}
-.slots{gap:5px}.slots button{min-width:58px;min-height:52px;font-size:11px;padding:3px}.slots svg{width:24px;height:24px}
-.htabs button,.hbtn{font-size:12px;padding:2px 8px;min-height:30px}
-.abar{left:8px;right:8px;transform:none;bottom:118px;max-width:none}.abar button{min-width:50px;min-height:46px;font-size:11px;padding:3px}
-.diffnote{top:48px;font-size:12px}
-}
-.hotbar:has(.mrow:not([hidden])){min-width:min(560px,calc(100% - 24px))}
 .mrow{display:flex;gap:5px;align-items:center;overflow-x:auto}.mrow[hidden]{display:none}.mrow>span{font-size:13px;font-weight:600;flex:none;padding-right:2px}
 .mrow button{display:flex;align-items:center;gap:5px;min-height:32px;padding:2px 10px 2px 4px;font-size:13px;color:#16224a;background:#eef3fb;border-color:transparent;flex:none}
 .mrow button i,.minfo i{width:22px;height:22px;border-radius:6px;flex:none;border:1px solid rgba(0,0,0,.15);background-size:cover}
 .mrow button.on{background:#fff7dc;border-color:#e0a800;outline:2px solid #ffc93c}
 .minfo{display:grid;gap:6px}.minfo div{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.35}.minfo b{font-weight:600}.minfo small{color:var(--mute);display:block}
+/* ---------- หน้าจอใหม่: ฉากเต็มจอ ---------- */
+html,body{height:100%}body{overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%}
+.app{position:fixed;inset:0;display:block;height:auto;min-height:0}#stage{position:absolute;inset:0}
+:root{--ui:light-dark(rgba(255,255,255,.96),rgba(24,34,63,.96));--sh:0 2px 10px rgba(12,24,60,.18);--dockh:150px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+.ph-only,.ph,#chips3,#bEye,#scrim,#bMore,#mnStars{display:none}
+svg{flex:none}#topbar svg,.urow svg,.cams svg,.etools svg,.tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{position:fixed;z-index:4;left:12px;top:calc(10px + var(--sat));padding:0;background:none;border:0;color:var(--ink);gap:8px;flex-wrap:nowrap;pointer-events:none}header>*{pointer-events:auto}
+header button,header button:hover{background:var(--ui);color:var(--ink);border:0;box-shadow:var(--sh);min-height:48px;border-radius:14px}
+#bMenu{width:48px;padding:0;display:grid;place-items:center}#bLevels{display:flex;align-items:center;gap:8px;font-family:Kanit,sans-serif;font-weight:500}
+#pill{display:flex;align-items:center;gap:14px;padding:4px 14px;text-align:left;min-width:0}
+.pl1{display:grid;line-height:1.15}.pl1 small{font-size:12px;color:var(--mute);white-space:nowrap}.pl1 b{font-family:Kanit,sans-serif;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl2{display:grid;gap:4px;width:104px;font-size:12.5px;font-weight:600;color:var(--ink)}.pl2[hidden]{display:none}.pl2 .mbar{height:7px;background:var(--line);display:block}.pl2 .mbar i{background:#12a893}.pl2.over{color:var(--acc2)}.pl2 .mbar i.over{background:var(--acc)}
+#pChev{font-style:normal;color:var(--mute);transition:transform .15s}#pill[aria-expanded=true] #pChev{transform:rotate(180deg)}
+#hdStars{box-shadow:var(--sh);padding:6px 14px;font-size:14px;align-self:center}
+.urow{display:flex;gap:6px}.urow button{width:48px;min-height:48px;padding:0;display:grid;place-items:center;border:0;background:var(--ui);box-shadow:var(--sh);border-radius:14px}
+.menu{position:fixed;z-index:8;left:12px;top:calc(66px + var(--sat));width:264px;background:var(--panel);color:var(--ink);border-radius:18px;padding:12px;display:grid;gap:8px;box-shadow:0 10px 34px rgba(12,24,60,.3)}.menu[hidden]{display:none}.menu>button{min-height:46px;text-align:left}
+.menu .who{background:var(--soft);border-radius:12px;padding:6px 6px 6px 12px;white-space:normal;justify-content:space-between}.menu .who[hidden]{display:none}.menu .who button{min-height:40px}.menu .who #whoTxt{max-width:none}
+.info{position:absolute;z-index:3;left:12px;top:calc(68px + var(--sat));width:290px;max-height:calc(100% - 68px - var(--dockh) - 26px);overflow-y:auto;background:var(--ui);color:var(--ink);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh)}
+body:not(.info) .info{display:none}.info h2{font-size:19px;line-height:1.25}.info h3{font-size:13px;color:var(--mute);font-weight:500}.info .mission{box-shadow:none;padding:12px}
+.info .meter,.info .mission>.mbar{display:none}.info .mission li{display:grid;grid-template-columns:52px 1fr}.info .mission li b{min-width:0}
+.tipbox{margin:0;background:light-dark(#fff6d8,#4a3d12);border-radius:12px;padding:10px 12px;font-size:15px}.tipbox[hidden]{display:none}#bTip,#bResTip{border-color:#e0a800}
+.cams{right:12px;top:calc(68px + var(--sat));gap:0;background:var(--ui);border-radius:14px;padding:4px;box-shadow:var(--sh);z-index:3;width:236px}.cams button,.cams button:hover{flex:1;min-height:38px;border:0;background:none;color:var(--ink);border-radius:10px;padding:0 4px;font-size:15px}.cams button:hover{background:var(--soft)}
+.gobar{position:fixed;z-index:4;right:12px;top:calc(10px + var(--sat));display:flex;gap:8px}.gobar button{border-radius:14px;min-height:48px}.gobar .go{margin:0;min-width:236px;box-shadow:0 3px 0 var(--acc2),var(--sh);min-height:48px;font-size:19px}#bPlay{border:0;background:var(--ui);box-shadow:var(--sh)}
+.dock{position:absolute;z-index:3;left:12px;right:272px;bottom:calc(12px + var(--sab));margin:0 auto;max-width:1000px;display:flex;gap:10px;background:var(--ui);color:var(--ink);border-radius:20px;padding:8px;box-shadow:var(--sh)}
+.dock .tools{position:static;flex-direction:column;gap:5px;flex:none}.dock .tools button{flex-direction:row;gap:8px;min-width:96px;min-height:44px;flex:1;padding:2px 14px;font:500 17px Kanit,sans-serif;background:var(--soft);color:var(--ink);border-color:transparent;border-radius:13px}
+.dock .tools button.on{background:var(--pri);color:#fff;border-color:var(--pri)}.dock .tools button[data-tool=del].on{background:#d94a2b;border-color:#d94a2b}
+.dmain{flex:1;display:grid;gap:7px;align-content:center;min-height:134px}
+.hotbar{position:static;transform:none;background:none;box-shadow:none;padding:0;max-width:none;color:var(--ink);gap:6px;display:grid}.hrow{gap:8px}
+.htabs button,.hbtn{min-height:34px;font-size:14px;padding:2px 12px;background:var(--soft);color:var(--ink)}.htabs button.on{background:var(--ink);color:var(--panel)}.hbtn{flex:none}
+.slots{padding:3px;margin:-3px;scrollbar-width:thin}.slots button{color:var(--ink);background:color-mix(in srgb,var(--c) 11%,var(--panel));border-color:transparent;min-width:70px;min-height:58px;font-size:12.5px}.slots button.on{background:light-dark(#fff3cc,#5a4a14);outline-offset:0}.slots svg{width:27px;height:27px}.slots img{width:34px;height:34px}
+.pnmat{display:flex;gap:8px;align-items:center;position:relative}.pnmat .mrow{flex:1;gap:6px}.pnmat .mrow>span{display:none}.mrow button{min-height:36px;font-size:14px;color:var(--ink);background:var(--soft);padding-right:12px}.mrow button.on{background:light-dark(#fff3cc,#5a4a14);border-color:#ffc93c;outline:0}
+#swBox{flex:1}.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button{width:36px;height:36px;min-height:0;aspect-ratio:auto}#matBox{display:none}.pnmat.info2 #matBox:not([hidden]){display:block;position:absolute;right:0;bottom:46px;width:340px;background:var(--panel);border-radius:16px;padding:14px;box-shadow:0 8px 30px rgba(12,24,60,.3)}#bMatI[hidden]{display:none}
+.etools,.dinfo{display:none;gap:10px;align-content:center;font-size:15px}.etools p,.dinfo p{margin:0;color:var(--mute)}.erow{display:flex;gap:8px;flex-wrap:wrap}.erow button{display:flex;align-items:center;gap:8px;min-height:46px;background:var(--soft);border-color:transparent}.erow button.on{background:light-dark(#fff3cc,#5a4a14);color:var(--ink);border-color:#ffc93c}
+body[data-mode=edit] .etools{display:grid}body[data-mode=edit] #hotbar,body[data-mode=del] #hotbar,body[data-mode=del] #pnMat{display:none}body[data-mode=del] .dinfo{display:flex;align-items:center;justify-content:space-between}
+.side{position:absolute;z-index:3;right:12px;top:calc(124px + var(--sat));bottom:12px;width:236px;padding:0;background:none;gap:10px;pointer-events:none;overflow:visible}.side>.pane{pointer-events:auto;background:var(--ui);color:var(--ink);border-radius:18px;padding:12px;box-shadow:var(--sh)}
+.side h3.dt{color:var(--ink);font-family:Kanit,sans-serif;font-weight:600;font-size:15px}.pnsize{display:flex;flex-direction:column;gap:6px;min-height:0;flex:0 1 auto}.pnsize .sizes{flex:1;min-height:60px;max-height:none;overflow-y:auto;border-top:1px solid var(--line);padding-top:4px}.sizes button{border-color:transparent;background:var(--soft)}
+.stp{display:grid;grid-template-columns:42px 40px 1fr 40px;gap:4px;align-items:center;font-size:14px}.stp button{min-height:40px;padding:0;font-size:20px;line-height:1;background:var(--soft);border-color:transparent}.stp input{width:100%;height:40px;font:600 16px Sarabun,sans-serif;text-align:center;border:2px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);appearance:textfield;-moz-appearance:textfield}.stp input::-webkit-inner-spin-button{display:none}
+.side .props{display:grid;gap:7px}.side .props[hidden]{display:none}body.hassel #pnSize{display:none}
+.pnmore{display:grid;gap:8px;flex:none}.pnmore .row{gap:6px}.pnmore .row button,.pnmore>button{font-size:14px;padding:4px 6px;min-height:40px}.plist{position:static;box-shadow:none;background:none!important;color:inherit!important;max-width:none;max-height:210px;min-width:0}.plist h3{padding:2px 4px}.items button{min-height:36px}
+.abar{bottom:calc(var(--dockh) + 22px);left:0;right:260px;transform:none;margin:0 auto;width:fit-content;background:var(--ui);box-shadow:var(--sh)}.abar button{background:none;color:var(--ink);border-color:transparent}.abar button:hover{background:var(--soft)}.abar button.ph-only{display:none}body.info .abar{left:302px}.abar .danger{color:light-dark(#d94a2b,#ff8f75)}
+.coach{left:314px;right:262px;top:calc(68px + var(--sat));margin:0 auto;box-shadow:var(--sh)}.coach button{min-height:38px}
+.diffnote{top:calc(70px + var(--sat));box-shadow:var(--sh)}#playBar{bottom:calc(20px + var(--sab));font-size:17px;padding:10px 16px}
+.tour{position:fixed;z-index:7;width:min(300px,calc(100vw - 24px));background:#16224a;color:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 8px 30px rgba(10,18,50,.4);pointer-events:none}.tour[hidden]{display:none}.tour p{margin:2px 0 10px;font-size:16px}.tour .k{color:#ffc93c;font-size:14px}.tour button{pointer-events:auto;min-height:44px;background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.tour button.on{background:#ffc93c;border-color:#ffc93c;color:#16224a}
+body.testing :is(#topbar,#urow,#dock,#side,#info,#cams,#abar,#coach,#tour,#menu,#szl){visibility:hidden!important;pointer-events:none!important}
+body.testing :is(#dock,#side,#info,#cams) *{visibility:hidden!important}
+/* แผนที่ด่าน */
+.card.wide{width:min(980px,100%)}.lvmap{display:grid;gap:16px}.lvg h3{font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:7px}.lvg h3 small{font:400 14px Sarabun,sans-serif;color:var(--mute)}
+.lvr{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}.lvr .node{position:relative;display:grid;justify-items:center;gap:0;padding:8px 4px 7px;border-color:transparent;background:color-mix(in srgb,var(--c) 14%,var(--panel));min-height:98px;align-content:center;font-size:14.5px;line-height:1.3}
+.lvr .node em{font-style:normal;font-size:28px;line-height:1.2}.lvr .node small{position:absolute;left:8px;top:5px;font:500 13px Kanit,sans-serif;color:var(--mute)}.lvr .node i{font-style:normal;font-size:14px;color:var(--line);letter-spacing:1px}.lvr .node i b{color:#f0a800;font-weight:400}.lvr .node.cur{border-color:#ffc93c;box-shadow:0 0 0 2px #ffc93c}.lvr .node.lock{opacity:.5}
+/* มือถือ + แท็บเล็ตตั้ง */
+@media(max-width:900px),(max-height:480px){
+.ph-only{display:inline-block}.abar button.ph-only{display:flex}.abar button.ph-only[hidden],.abar [data-act=drop]{display:none}
+header{left:8px;right:8px;top:calc(8px + var(--sat));gap:6px}#bLevels{width:48px;padding:0;justify-content:center;margin-left:auto;flex:none}#bLevels span,#hdStars{display:none}#mnStars{display:block;margin:0;text-align:center;background:var(--soft)}#bMenu{flex:none}
+#pill{flex:1;gap:10px;padding:4px 12px;max-width:440px}.pl1{flex:1}.pl2{width:86px;flex:none}
+.urow{position:fixed;left:8px;top:calc(64px + var(--sat))}body.info .urow,body.touring .urow{display:none}
+.cams{right:8px;top:calc(64px + var(--sat));width:auto;flex-direction:column;padding:0;overflow:hidden}.cams button,.cams button:hover{min-width:48px;min-height:46px;border-radius:0}.cams #bEye{display:grid;place-items:center}.cams:not(.open) button:not(#bEye){display:none}
+.info{left:8px;right:8px;top:calc(64px + var(--sat));width:auto;max-width:520px;max-height:calc(100% - 72px - var(--sat));z-index:6;background:var(--panel);box-shadow:0 10px 34px rgba(12,24,60,.35)}#bInfoGo{min-height:48px;display:block;font:500 17px Kanit,sans-serif;flex:none}.info .views{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dock{left:0;right:0;bottom:0;max-width:none;border-radius:20px 20px 0 0;flex-direction:column;gap:8px;padding:8px 10px calc(10px + var(--sab));box-shadow:0 -3px 16px rgba(12,24,60,.18)}
+.dock .tools{flex-direction:row;gap:6px;background:var(--soft);border-radius:14px;padding:3px}.dock .tools button{min-width:0;min-height:44px;border-radius:11px;justify-content:center;background:none}
+.dmain{min-height:62px;align-content:stretch;flex:none}
+#chips3{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:6px}#chips3 button{min-height:62px;padding:3px 4px;display:grid;justify-items:center;align-content:center;gap:1px;font-size:14px;line-height:1.2;overflow:hidden;white-space:nowrap}#chips3 button svg,#chips3 button img{width:28px;height:28px;object-fit:contain}#chips3 button i{width:26px;height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.15)}#chips3 button b{font:600 16px/28px Kanit,sans-serif}
+body[data-mode=edit] #chips3,body[data-mode=del] #chips3{display:none}.etools p{display:none}.erow{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.erow button,.erow #bMore{display:flex;flex-direction:column;gap:1px;justify-content:center;font-size:12.5px;padding:2px;min-height:62px;white-space:nowrap}
+.gobar{position:static}.gobar .go{flex:1;min-width:0;min-height:52px}.gobar #bPlay{flex:none;box-shadow:none;background:var(--soft);font-size:14px;max-width:130px;line-height:1.2}
+.pane{display:none!important}#scrim{position:fixed;inset:0;background:rgba(8,16,40,.35);z-index:5}
+.side{position:static;display:contents}
+body[data-pane=piece] [data-p=piece],body[data-pane=size] [data-p=size],body[data-pane=mat] [data-p=mat],body[data-pane=props] [data-p=props],body[data-pane=more] [data-p=more]{display:flex!important;flex-direction:column;align-items:stretch;position:fixed;z-index:6;left:0;right:0;bottom:0;max-height:72%;overflow-y:auto;background:var(--panel);color:var(--ink);border-radius:20px 20px 0 0;padding:8px 12px calc(14px + var(--sab));gap:10px;visibility:visible!important}
+body[data-pane] #scrim{display:block}body[data-pane] .dock{z-index:6}
+.ph{display:flex;justify-content:space-between;align-items:center;font-size:18px;position:sticky;top:-8px;background:var(--panel);z-index:1;margin:-8px 0 0;padding:6px 0 0;flex:none}.ph button{min-height:44px;width:44px;padding:0;border:0;background:none;font-size:18px}.side h3.dt{display:none}
+[data-p=piece] .hrow{display:grid;gap:8px;grid-template-columns:1fr}.htabs{flex-wrap:wrap;gap:6px}.htabs button,.hbtn{min-height:40px;font-size:15px}
+[data-p=piece] .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:7px;overflow:visible;flex:none}.slots button{min-width:0;min-height:72px;font-size:13px}.slots svg{width:32px;height:32px}.slots img{width:42px;height:42px}
+.pnmat .mrow{display:none}.pnmat #matBox,.pnmat.info2 #matBox:not([hidden]){display:block;position:static;width:auto;padding:0;box-shadow:none}.pnmat #matBox[hidden]{display:none}#bMatI{display:none}.minfo{gap:8px}.minfo div{min-height:56px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:6px 10px;font-size:15px}.minfo div.on{border-color:#ffc93c;background:light-dark(#fff3cc,#5a4a14)}.minfo i{width:34px;height:34px}.minfo small{font-size:13px}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.sw button{width:100%;height:56px;border-radius:14px}
+.stp{grid-template-columns:52px 56px 1fr 56px;gap:8px;font-size:16px}.stp button,.stp input{min-height:48px;height:48px}.pnsize .sizes{flex:none;overflow:visible}.sizes{gap:7px}.sizes button{min-height:42px;font-size:15px;padding:2px 12px}
+.plist{max-height:none}.plist h3{pointer-events:none}.plist #plArrow{display:none}.plist.closed .items,.items{display:grid;max-height:38vh}.items button{min-height:42px;font-size:15px!important}.pnmore .row button,.pnmore>button{min-height:46px;font-size:15px}
+.abar,body.info .abar{left:8px;right:8px;bottom:calc(var(--dockh) + 8px);width:auto;max-width:none;gap:1px;justify-content:space-between}.abar button{min-width:50px;font-size:12.5px;padding:4px 5px}
+.coach{left:64px;right:64px;top:calc(64px + var(--sat));font-size:15px;padding:8px 12px;max-width:none}body:not([data-x]) .coach{left:8px;right:8px;top:calc(118px + var(--sat))}
+.diffnote{top:calc(120px + var(--sat));font-size:13px}#playBar{font-size:15px;max-width:94vw;white-space:normal}
+.pbar{padding:7px;gap:6px}.pbar button{padding:2px 9px;font-size:14px}
+.lvr{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.ov{padding:8px}.card{padding:16px}.big{font-size:40px}
+}
+/* มือถือแนวนอน */
+@media(max-height:480px) and (min-aspect-ratio:1/1){
+header{right:226px}.dock{left:auto;right:0;top:0;bottom:0;width:216px;border-radius:20px 0 0 20px;padding:10px;justify-content:space-between}.dock .tools button svg{display:none}
+#chips3{grid-template-columns:1fr;gap:5px}#chips3 button{min-height:44px;grid-auto-flow:column;justify-content:start;align-items:center;gap:8px;padding:2px 10px}.erow{grid-template-columns:1fr 1fr}.erow button,.erow #bMore{min-height:46px;flex-direction:row;gap:5px}.dinfo{flex-direction:column}
+.cams{right:224px}.abar{right:224px;bottom:8px}.info{right:auto;width:min(480px,calc(100vw - 240px))}
+body[data-pane] [data-p]{left:auto!important;top:0;width:min(440px,66vw);max-height:none!important;border-radius:20px 0 0 20px!important}
+body[data-pane] header{visibility:hidden}.menu{grid-template-columns:1fr 1fr;width:360px}.menu .who,.menu .score{grid-column:1/-1}#resCard>.row{position:sticky;bottom:-16px;background:var(--panel);padding:8px 0;margin-bottom:-8px}
+body:not([data-x]) .coach{left:122px;right:280px;top:64px}.gobar .go{min-height:48px}.card{max-height:96vh}
+}
 #stage.storm{background:linear-gradient(#1c2333,#3a4660 60%,#5b6780)!important}
 #stage.hot{background:linear-gradient(#ff8a2a,#ffc65c 60%,#fff0c2)!important}
 @media(prefers-reduced-motion:reduce){.bs span.y,.shake{animation:none}#toast{transition:none}}
 </style>
 </head>
 <body>
-<header>
-  <h1>ห้องออกแบบ 3D</h1>
-  <div class="lv" id="hdLv">ด่าน 1</div>
-  <div class="sp"></div>
-  <div class="who" id="hdWho" hidden><span id="whoTxt"></span><button id="bLogout">ออก</button></div>
+<header id="topbar">
+  <button id="bMenu" aria-label="เมนู" aria-expanded="false" aria-controls="menu"><svg viewBox="-12 -12 24 24"><path d="M-9 -6 H9 M-9 0 H9 M-9 6 H9"/></svg></button>
+  <button id="pill" aria-expanded="false" aria-controls="info"><span class="pl1"><small id="hdLv">ด่าน 1</small><b id="pNm">…</b></span><span class="pl2" id="pBud"><span id="pMat">0</span><span class="mbar"><i id="pBar"></i></span></span><i id="pChev">▾</i></button>
+  <button id="bLevels" aria-label="แผนที่ด่าน"><svg viewBox="-12 -12 24 24"><path d="M-9 -7 L-3 -9 L3 -7 L9 -9 V7 L3 9 L-3 7 L-9 9 Z M-3 -9 V7 M3 -7 V9"/></svg><span>แผนที่ด่าน</span></button>
+  <div class="urow" id="urow"><button id="bUndo" aria-label="ย้อนกลับ" title="ย้อนกลับ"><svg viewBox="-12 -12 24 24"><path d="M-3 -8 L-8 -3 L-3 2 M-8 -3 H3 A5 5 0 0 1 3 8 H-3"/></svg></button><button id="bRedo" aria-label="เอาคืน" title="เอาคืน"><svg viewBox="-12 -12 24 24"><path d="M3 -8 L8 -3 L3 2 M8 -3 H-3 A5 5 0 0 0 -3 8 H3"/></svg></button></div>
   <div class="score" id="hdStars"><b>★</b> 0</div>
-  <button id="bSound" aria-pressed="true">เสียง: เปิด</button>
-  <button id="bQual" aria-pressed="true" title="สลับคุณภาพภาพ">✨ ภาพสวย</button>
+</header>
+<div class="menu" id="menu" hidden>
+  <div class="who" id="hdWho" hidden><span id="whoTxt"></span><button id="bLogout">ออก</button></div>
+  <p class="score" id="mnStars"></p><p class="note" id="mnSave" hidden></p>
   <button id="bSand">🎮 สนามเล่น</button>
   <button id="bHall">🏆 อันดับ</button>
-  <button id="bLevels">แผนที่ด่าน</button>
-</header>
+  <button id="bTour">👆 สอนใช้ปุ่ม</button>
+  <button id="bSound" aria-pressed="true">เสียง: เปิด</button>
+  <button id="bQual" aria-pressed="true" title="สลับคุณภาพภาพ">✨ ภาพสวย</button>
+</div>
 <div class="app">
-  <aside>
+  <section class="info" id="info">
     <div><h3 id="lvKind">ใบงาน · ต่อให้ได้ภาพฉายตามนี้</h3><h2 id="lvName">…</h2></div>
     <div class="mission" id="mission" hidden><p id="mDesc"></p><ul id="mGoals"></ul><div class="meter"><span>งบที่ใช้</span><b id="mMat">0</b></div><div class="mbar"><i id="mBar"></i></div></div>
     <div class="views">
@@ -182,27 +259,18 @@ header{padding:8px 10px;gap:6px 8px}header h1{font-size:18px}header .lv{font-siz
     </div>
     <p class="note" id="bpNote">ให้คะแนนจากภาพ 3 ด้าน ต่อจากกี่ชิ้นก็ได้ ขอแค่ภาพออกมาตรงแบบ<br>ช่องเล็ก = ครึ่งหน่วย · ช่องใหญ่ = 1 หน่วย<br>สีและตัวอักษรไม่นับคะแนน วางตรงไหนก็ได้ แต่ต้องหันด้านหน้าให้ถูก</p>
     <button id="bHint">ดูใบ้ภาพ 3 มิติ (ได้ไม่เกิน 2 ดาว)</button>
-    <button id="bPlay" hidden>ลองหย่อนกล่องเอง (ไม่คิดดาว)</button>
-    <button class="go" id="bCheck">ตรวจคำตอบ</button>
+    <button id="bTip" hidden>💡 ขอคำใบ้</button><p class="tipbox" id="tipBox" hidden></p>
     
-  </aside>
+    <button class="ph-only on" id="bInfoGo">เริ่มสร้างเลย</button>
+  </section>
   <div id="stage">
-    <div class="plist closed" id="plist"><h3 id="plHead" role="button" tabindex="0" aria-expanded="false"><span>ชิ้นงาน <small id="cnt">0/150</small></span><span id="plArrow">▸ เปิด</span></h3><div class="items" id="items"></div></div>
-    <div class="coach" id="coach" hidden><div class="k" id="coachStep"></div><p id="coachTxt"></p><button id="coachSkip">ข้ามการสอน</button></div>
     <div class="szl" id="szl" hidden></div>
-    <div class="cams" id="cams"><button data-cam="front">หน้า</button><button data-cam="side">ข้าง</button><button data-cam="top">บน</button><button data-cam="iso">3D</button></div>
-    <div class="tools" id="tools">
-      <button data-tool="build" class="on"><svg viewBox="-12 -12 24 24"><path d="M-8 -3 L0 -7 L8 -3 V6 L0 10 L-8 6 Z M-8 -3 L0 1 L8 -3 M0 1 V10"/></svg>สร้าง</button>
-      <button data-tool="del"><svg viewBox="-12 -12 24 24"><path d="M-8 -6 H8 M-5 -6 V9 H5 V-6 M-2 -9 H2"/></svg>ลบ</button>
-      <button data-tool="paint"><svg viewBox="-12 -12 24 24"><path d="M4 -10 L10 -4 L-1 7 L-7 7 L-7 1 Z M-7 7 L-10 10"/></svg>ระบายสี</button>
-      <button data-tool="move"><svg viewBox="-12 -12 24 24"><path d="M0 -10 V10 M-10 0 H10 M-3 -7 L0 -10 L3 -7 M-3 7 L0 10 L3 7 M-7 -3 L-10 0 L-7 3 M7 -3 L10 0 L7 3"/></svg>ย้าย</button>
-      <button data-tool="scale"><svg viewBox="-12 -12 24 24"><path d="M-9 9 L9 -9 M3 -9 H9 V-3 M-9 3 V9 H-3"/></svg>ย่อขยาย</button>
-      <button data-tool="select"><svg viewBox="-12 -12 24 24"><path d="M-7 -9 L7 2 L1 3 L4 9 L1 10 L-2 4 L-7 8 Z"/></svg>เลือก</button>
-    </div>
     <div class="diffnote" id="playBar" hidden><span id="playTxt"></span><button id="bPlayStop">เลิกเล่น</button></div>
     <div class="diffnote" id="diffNote" hidden><span><b style="color:#ff3b30">■</b> แดง = เกินแบบ · <b style="color:#2ecc71">■</b> เขียว = ขาด</span><button id="bDiffOff">ซ่อน</button></div>
-    <div class="hotbar" id="hotbar"><div class="hrow"><div class="htabs" id="tabs"></div><button id="bBrushRot" class="hbtn">↻ หมุนบล็อก</button></div><div class="slots" id="shapes"></div><div class="mrow" id="mats" hidden></div></div>
     <div class="pbar" id="pbar" hidden></div>
+  </div>
+  <div class="coach" id="coach" hidden><div class="k" id="coachStep"></div><p id="coachTxt"></p><button id="coachSkip">ข้ามการสอน</button></div>
+  <div class="cams" id="cams"><button id="bEye" aria-label="มุมมอง" aria-expanded="false"><svg viewBox="-12 -12 24 24"><path d="M-10 0 C-6 -7 6 -7 10 0 C6 7 -6 7 -10 0 Z"/><circle r="3"/></svg></button><button data-cam="front">หน้า</button><button data-cam="side">ข้าง</button><button data-cam="top">บน</button><button data-cam="iso">3D</button></div>
     <div class="abar" id="abar" hidden>
       <button data-act="clone"><svg viewBox="-12 -12 24 24"><rect x="-9" y="-5" width="10" height="12" rx="2"/><rect x="-3" y="-9" width="10" height="12" rx="2"/></svg>โคลน</button>
       <button data-act="rotY"><svg viewBox="-12 -12 24 24"><path d="M8 -2 A8 8 0 1 0 6 6 M8 -8 V-2 H2"/></svg>หมุน</button>
@@ -211,39 +279,53 @@ header{padding:8px 10px;gap:6px 8px}header h1{font-size:18px}header .lv{font-siz
       <button data-act="drop"><svg viewBox="-12 -12 24 24"><path d="M0 -9 V5 M-5 0 L0 5 L5 0 M-9 9 H9"/></svg>วางลงล่าง</button>
       <button data-act="group"><svg viewBox="-12 -12 24 24"><rect x="-9" y="-9" width="18" height="18" rx="3" stroke-dasharray="3 3"/><rect x="-5" y="-5" width="5" height="5"/><rect x="1" y="0" width="5" height="5"/></svg>รวมกลุ่ม</button>
       <button data-act="ungroup"><svg viewBox="-12 -12 24 24"><rect x="-9" y="-9" width="7" height="7" rx="1"/><rect x="2" y="2" width="7" height="7" rx="1"/><path d="M-2 2 L2 -2"/></svg>แยกกลุ่ม</button>
+      <button data-act="mat" class="ph-only"><svg viewBox="-12 -12 24 24"><path d="M0 -10 L9 -5 V5 L0 10 L-9 5 V-5 Z M-9 -5 L0 0 L9 -5 M0 0 V10"/></svg>วัสดุ สี</button>
+      <button data-act="props" class="ph-only"><svg viewBox="-12 -12 24 24"><path d="M-9 -6 H9 M-9 0 H9 M-9 6 H9 M-3 -8.5 V-3.5 M4 -2.5 V2.5 M-5 3.5 V8.5"/></svg>ปรับเลข</button>
       <button data-act="del" class="danger"><svg viewBox="-12 -12 24 24"><path d="M-8 -6 H8 M-5 -6 V9 H5 V-6 M-2 -9 H2"/></svg>ลบ</button>
     </div>
+  <div id="scrim"></div>
+  <div class="dock" id="dock">
+    <div class="tools" id="tools">
+      <button data-tool="build" class="on"><svg viewBox="-12 -12 24 24"><path d="M-8 -3 L0 -7 L8 -3 V6 L0 10 L-8 6 Z M-8 -3 L0 1 L8 -3 M0 1 V10"/></svg>วาง</button>
+      <button data-tool="move" data-edit="1"><svg viewBox="-12 -12 24 24"><path d="M0 -10 V10 M-10 0 H10 M-3 -7 L0 -10 L3 -7 M-3 7 L0 10 L3 7 M-7 -3 L-10 0 L-7 3 M7 -3 L10 0 L7 3"/></svg>แก้</button>
+      <button data-tool="del"><svg viewBox="-12 -12 24 24"><path d="M-8 -6 H8 M-5 -6 V9 H5 V-6 M-2 -9 H2"/></svg>ลบ</button>
+    </div>
+    <div class="dmain" id="dmain">
+      <div class="chips3" id="chips3">
+        <button data-pane="piece" id="cpPiece"></button><button data-pane="size" id="cpSize"></button><button data-pane="mat" id="cpMat"></button>
+      </div>
+      <div class="etools" id="etools"><p>แตะชิ้นที่จะแก้ แล้วเลือกคำสั่ง</p>
+        <div class="erow"><button data-tool="move"><svg viewBox="-12 -12 24 24"><path d="M0 -10 V10 M-10 0 H10 M-3 -7 L0 -10 L3 -7 M-3 7 L0 10 L3 7 M-7 -3 L-10 0 L-7 3 M7 -3 L10 0 L7 3"/></svg>ย้าย</button><button data-tool="scale"><svg viewBox="-12 -12 24 24"><path d="M-9 9 L9 -9 M3 -9 H9 V-3 M-9 3 V9 H-3"/></svg>ย่อขยาย</button><button data-tool="select"><svg viewBox="-12 -12 24 24"><path d="M-7 -9 L7 2 L1 3 L4 9 L1 10 L-2 4 L-7 8 Z"/></svg>หลายชิ้น</button><button data-tool="paint"><svg viewBox="-12 -12 24 24"><path d="M4 -10 L10 -4 L-1 7 L-7 7 L-7 1 Z M-7 7 L-10 10"/></svg>ระบายสี</button><button id="bMore" class="ph-only"><svg viewBox="-12 -12 24 24"><path d="M-8 0 h.1 M0 0 h.1 M8 0 h.1" stroke-width="4"/></svg>อื่น ๆ</button></div></div>
+      <div class="dinfo" id="dinfo"><p>แตะชิ้นที่ไม่เอา ชิ้นนั้นจะหายไป</p><button id="bClear">ล้างทั้งหมด</button></div>
+      <div class="hotbar pane" id="hotbar" data-p="piece"><div class="ph"><b class="k">เลือกชิ้นส่วน</b><button class="px" aria-label="ปิด">✕</button></div><div class="hrow"><div class="htabs" id="tabs"></div><button id="bBrushRot" class="hbtn">↻ หมุนบล็อก</button></div><div class="slots" id="shapes"></div></div>
+      <div class="pnmat pane" id="pnMat" data-p="mat"><div class="ph"><b class="k">เลือกวัสดุ</b><button class="px" aria-label="ปิด">✕</button></div><div class="mrow" id="mats" hidden></div><div id="swBox"><div class="sw" id="sw"></div></div><button id="bMatI" class="hbtn" aria-expanded="false">วัสดุต่างกันยังไง</button><div id="matBox" hidden><div class="minfo" id="matInfo"></div></div></div>
+    </div>
+    <div class="gobar" id="gobar"><button id="bPlay" hidden>ลองหย่อนกล่องเอง</button><button class="go" id="bCheck">ตรวจคำตอบ</button></div>
   </div>
-  <aside>
-    <div><h3>ขนาดบล็อกที่จะวาง</h3><div class="sizes" id="sizes"></div>
-      <div class="nums" style="margin-top:8px"><span>กำหนดเอง<br><small>บางสุด 0.05</small></span><input id="b0" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="กว้าง"><input id="b1" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="สูง"><input id="b2" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="ลึก"></div></div>
-    <div><h3>ตัวช่วย</h3>
-      <div class="row"><button id="bGrav" class="on" title="ลากย้ายแล้วชิ้นจะตกลงไปวางบนพื้นหรือชิ้นข้างล่าง">ตกลงอัตโนมัติ: เปิด</button></div></div>
-    <div><h3>การเลือก</h3>
-      <div class="row"><button id="bAll">เลือกทั้งหมด</button><button id="bNone">ยกเลิกเลือก</button></div></div>
-    <div id="swBox"><h3>สี</h3><div class="sw" id="sw"></div></div>
-    <div id="matBox" hidden><h3>วัสดุ (เลือกที่แถบล่างของฉาก)</h3><div class="minfo" id="matInfo"></div></div>
-    <div class="props" id="props" hidden>
+  <aside class="side" id="side">
+    <div class="pane pnsize" id="pnSize" data-p="size"><div class="ph"><b class="k">ขนาดบล็อก</b><button class="px" aria-label="ปิด">✕</button></div><h3 class="dt">ขนาดบล็อกที่จะวาง</h3><div class="stp"><span>กว้าง</span><button type="button" data-for="b0" data-d="-1" aria-label="ลดกว้าง">−</button><input id="b0" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="กว้าง"><button type="button" data-for="b0" data-d="1" aria-label="เพิ่มกว้าง">+</button></div><div class="stp"><span>สูง</span><button type="button" data-for="b1" data-d="-1" aria-label="ลดสูง">−</button><input id="b1" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="สูง"><button type="button" data-for="b1" data-d="1" aria-label="เพิ่มสูง">+</button></div><div class="stp"><span>ลึก</span><button type="button" data-for="b2" data-d="-1" aria-label="ลดลึก">−</button><input id="b2" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="ลึก"><button type="button" data-for="b2" data-d="1" aria-label="เพิ่มลึก">+</button></div><div class="sizes" id="sizes"></div></div>
+    <div class="props pane" id="props" data-p="props" hidden><div class="ph"><b class="k">ปรับชิ้นที่เลือก</b><button class="px" aria-label="ปิด">✕</button></div>
       <div class="k" id="pName">ชิ้นที่เลือก</div>
       <input id="txt" maxlength="12" placeholder="พิมพ์ A-Z, 0-9, /" hidden>
-      <div class="nums">
-        <span></span><b>X</b><b>Y</b><b>Z</b>
-        <span>ขนาด</span><input id="s0" type="number" step="any" min="0.05" max="16" inputmode="decimal"><input id="s1" type="number" step="any" min="0.05" max="16" inputmode="decimal"><input id="s2" type="number" step="any" min="0.05" max="16" inputmode="decimal">
-        <span>ตำแหน่ง</span><input id="p0" type="number" step="0.25"><input id="p1" type="number" step="0.25"><input id="p2" type="number" step="0.25">
-      </div>
-      <div class="row"><button id="bHole" class="hole">ทำเป็นรูเจาะ</button></div>
+      <div class="stp"><span>กว้าง</span><button type="button" data-for="s0" data-d="-1" aria-label="ลดกว้าง">−</button><input id="s0" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="กว้าง"><button type="button" data-for="s0" data-d="1" aria-label="เพิ่มกว้าง">+</button></div><div class="stp"><span>สูง</span><button type="button" data-for="s1" data-d="-1" aria-label="ลดสูง">−</button><input id="s1" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="สูง"><button type="button" data-for="s1" data-d="1" aria-label="เพิ่มสูง">+</button></div><div class="stp"><span>ลึก</span><button type="button" data-for="s2" data-d="-1" aria-label="ลดลึก">−</button><input id="s2" type="number" step="any" min="0.05" max="16" inputmode="decimal" aria-label="ลึก"><button type="button" data-for="s2" data-d="1" aria-label="เพิ่มลึก">+</button></div>
+      <div class="nums"><span></span><b>X</b><b>Y</b><b>Z</b><span>ตำแหน่ง</span><input id="p0" type="number" step="0.25"><input id="p1" type="number" step="0.25"><input id="p2" type="number" step="0.25"></div>
+      <button id="bHole" class="hole">ทำเป็นรูเจาะ</button>
     </div>
-    <div class="row"><button id="bUndo">↶ ย้อนกลับ</button><button id="bRedo">↷ เอาคืน</button></div>
-    <button id="bClear">ล้างทั้งหมด</button>
+    <div class="pane pnmore" id="pnMore" data-p="more"><div class="ph"><b class="k">ชิ้นงานและตัวช่วย</b><button class="px" aria-label="ปิด">✕</button></div>
+      <div class="plist closed" id="plist"><h3 id="plHead" role="button" tabindex="0" aria-expanded="false"><span>ชิ้นงาน <small id="cnt">0/150</small></span><span id="plArrow">▸ เปิด</span></h3><div class="items" id="items"></div></div>
+      <div class="row"><button id="bAll">เลือกทั้งหมด</button><button id="bNone">ยกเลิกเลือก</button></div>
+      <button id="bGrav" class="on" title="ลากย้ายแล้วชิ้นจะตกลงไปวางบนพื้นหรือชิ้นข้างล่าง">ตกลงอัตโนมัติ: เปิด</button>
+    </div>
   </aside>
+  <div class="tour" id="tour" hidden><div class="k" id="trStep"></div><p id="trTxt"></p><div class="row"><button id="trSkip">ข้าม</button><button id="trNext" class="on">ต่อไป</button></div></div>
 </div>
 <div class="ov" id="ovRes" hidden><div class="card" id="resCard" role="dialog" aria-modal="true" aria-labelledby="resT">
   <div class="big"><span id="resPct">0%</span><span class="bs" id="resStars"></span></div>
   <h2 id="resT">…</h2><p id="resMsg" style="margin:0"></p>
-  <div class="cmp" id="cmp"></div>
+  <div class="cmp" id="cmp"></div><p class="tipbox" id="resTip" hidden></p><button id="bResTip" hidden>💡 ขอคำใบ้</button>
   <div class="row"><button id="bBack">แก้ต่อ</button><button id="bDiff">ดูจุดผิดในฉาก</button><button id="bNext" class="on">ด่านต่อไป</button></div>
 </div></div>
-<div class="ov" id="ovLv" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="mapT"><h2 id="mapT">แผนที่ด่าน</h2><p class="note" id="mapNote"></p><div id="map"></div><button id="bLvClose">ปิด</button></div></div>
+<div class="ov" id="ovLv" hidden><div class="card wide" role="dialog" aria-modal="true" aria-labelledby="mapT"><h2 id="mapT">แผนที่ด่าน</h2><p class="note" id="mapNote"></p><div id="map" class="lvmap"></div><button id="bLvClose">ปิด</button></div></div>
 <div class="ov" id="ovHall" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="hallT"><h2 id="hallT">อันดับและผลงาน</h2><div class="htab"><button id="htR" class="on">🏆 อันดับรายห้อง</button><button id="htG">🖼 แกลเลอรีผลงาน</button></div><div id="hallB"></div><button id="bHallClose">ปิด</button></div></div>
 <div class="ov" id="ovLogin"><div class="card login" role="dialog" aria-modal="true" aria-labelledby="lgT">
   <h2 id="lgT">เข้าห้องออกแบบ 3D</h2>
@@ -547,7 +629,7 @@ let dragAxis='',dragStart=null;
 tc.addEventListener('mouseDown',()=>{dragAxis=tc.axis||'';dragStart={piv:pivot.position.clone(),pos:sels.map(m=>m.position.clone()),min:sels.length?unionBox(sels).min.clone():null,snap:serialize()}});
 tc.addEventListener('dragging-changed',e=>{orbit.enabled=!e.value;if(!e.value)afterEdit(tc.mode==='translate'&&!dragAxis.includes('Y'),'drag')});
 tc.addEventListener('objectChange',()=>{if(!sels.length)return;if(tc.mode==='scale'&&single()&&dragStart&&dragStart.min){const m=single();m.position.copy(dragStart.pos[0]);anchorMin(m,dragStart.min);showProps();needCut=true;return}if(tc.object===pivot&&dragStart){const off=pivot.position.clone().sub(dragStart.piv);sels.forEach((m,i)=>m.position.copy(dragStart.pos[i]).add(off))}snapSet(sels);floorSet(sels);showProps();needCut=true});
-const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(stage);
+const ro=new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();layN=0});ro.observe(stage);let layN=0;
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;let needCut=false;
 
 /* ---------- กราฟิก: ท้องฟ้าสะท้อนน้ำ ทะเล เกาะ อนุภาค ---------- */
@@ -596,7 +678,7 @@ function perfTick(now){if(pf.done)return;if(document.hidden||now-pf.l>3000){pf.n
 $('bQual').onclick=()=>{pf.done=true;SFX.click();setQuality(!LOWQ,true);toast(LOWQ?'ภาพลื่น: เล่นไหลขึ้น':'ภาพสวย: เงาและฉากครบ')};
 let bootQ=false;const SOFT=(()=>{try{const g=R.getContext(),e=g.getExtension('WEBGL_debug_renderer_info');return/Basic Render|SwiftShader|llvmpipe|Software/i.test(e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):'')}catch(e){return false}})();try{const q=localStorage.getItem('g3d_q');bootQ=q?q==='low':SOFT}catch(e){bootQ=SOFT}if(SOFT)sun.shadow.mapSize.set(1024,1024);R.shadowMap.autoUpdate=false;setTimeout(()=>setQuality(bootQ,false),0);
 let needSh=20;['pointerup','pointermove','keyup'].forEach(e=>addEventListener(e,()=>{needSh=Math.max(needSh,e==='pointermove'?2:20)},{passive:true}));
-requestAnimationFrame(function loop(now){requestAnimationFrame(loop);orbit.update();
+requestAnimationFrame(function loop(now){requestAnimationFrame(loop);orbit.update();layView();
   if(!RM)clouds.forEach((g,i)=>g.position.x=g.userData.x0+Math.sin(now/6000+i*2)*2);
   for(const m of group.children){const a=m.userData.anim;if(!a)continue;const p=Math.min(1,(now-a.t0)/550);m.position.y=a.y+(1-bounce(p))*(a.h||3);if(p>=1){m.position.y=a.y;m.userData.anim=null}}
   if(needCut){needCut=false;applyCuts(group.children)}
@@ -633,9 +715,9 @@ function addMesh(sp){const m=makeMesh(sp,new THREE.MeshStandardMaterial({color:s
 function specOfLive(m){const o=specOf(m);if(m.userData.anim)o.p[1]=r3(m.userData.anim.y);if(m.userData.h&&m.userData.colorKeep!=null)o.c='#'+new THREE.Color(m.userData.colorKeep).getHexString();if(m.userData.g)o.g=m.userData.g;return o}
 function serialize(){return JSON.stringify(group.children.map(specOfLive))}
 function load(json){setSel([]);hov=null;while(group.children.length){const m=group.children[0];m.material.dispose();if(m.userData.cut)m.geometry.dispose();group.remove(m)}let a=[];try{a=JSON.parse(json)}catch(e){}(Array.isArray(a)?a:[]).filter(validSpec).slice(0,MAX).forEach(addMesh);applyCuts(group.children);count()}
-function push(){if(diffG.children.length)clearDiff();applyCuts(group.children);const s=serialize();if(hist[hi]===s)return false;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;store.set('draft_'+LV[lv].id,s);count();return true}
-function undo(){if(hi>0){hi--;load(hist[hi]);store.set('draft_'+LV[lv].id,hist[hi]);SFX.click()}}
-function redo(){if(hi<hist.length-1){hi++;load(hist[hi]);store.set('draft_'+LV[lv].id,hist[hi]);SFX.click()}}
+function push(){if(diffG.children.length)clearDiff();applyCuts(group.children);const s=serialize();if(hist[hi]===s)return false;hist=hist.slice(0,hi+1);hist.push(s);if(hist.length>100)hist.shift();hi=hist.length-1;saveDraft(LV[lv].id,s);count();return true}
+function undo(){if(hi>0){hi--;load(hist[hi]);saveDraft(LV[lv].id,hist[hi]);SFX.click()}}
+function redo(){if(hi<hist.length-1){hi++;load(hist[hi]);saveDraft(LV[lv].id,hist[hi]);SFX.click()}}
 function count(){$('cnt').textContent=group.children.length+'/'+MAX;renderList();matMeter()}
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const unitOf=m=>m.userData.g?group.children.filter(o=>o.userData.g===m.userData.g):[m];
@@ -657,7 +739,7 @@ function syncPivot(){if(sels.length>1)pivot.position.copy(unionBox(sels).getCent
 function toggleUnit(m){const U=unitOf(m);if(U.every(x=>sels.includes(x)))setSel(sels.filter(x=>!U.includes(x)));else setSel([...sels,...U])}
 function pickMesh(m){if(!m){if(!multi)setSel([]);return}if(multi)toggleUnit(m);else setSel(unitOf(m));SFX.click()}
 const single=()=>sels.length===1?sels[0]:null;
-function renderBar(){const bar=$('abar');bar.hidden=!sels.length;if(!sels.length)return;const nU=units().filter(u=>u.ms.some(x=>sels.includes(x))).length;
+function renderBar(){const bar=$('abar');bar.hidden=!sels.length;document.body.classList.toggle('hassel',sels.length===1);bar.querySelector('[data-act=props]').hidden=sels.length!==1;if(!sels.length)return;const nU=units().filter(u=>u.ms.some(x=>sels.includes(x))).length;
   bar.querySelector('[data-act=group]').hidden=nU<2;bar.querySelector('[data-act=ungroup]').hidden=!sels.some(m=>m.userData.g)}
 function sizeLabel(){const el=$('szl');if(!sels.length||!$('ovRes').hidden){el.hidden=true;return}const b=unionBox(sels),z=b.getSize(new THREE.Vector3()),c=b.getCenter(new THREE.Vector3()),p=new THREE.Vector3(c.x,b.max.y,c.z).project(cam);
   if(p.z>1){el.hidden=true;return}el.hidden=false;el.style.left=((p.x+1)/2*stage.clientWidth)+'px';el.style.top=((1-p.y)/2*stage.clientHeight)+'px';const f=v=>+(Math.round(v*4)/4).toFixed(2);
@@ -696,7 +778,8 @@ function toggleHole(){const m=single();if(!m||m.userData.t==='text')return;m.use
 function setMode(m){if(m==='scale'&&sels.length>1){toast('ย่อ/ขยายได้ทีละชิ้น ถ้าเป็นกลุ่มให้แยกกลุ่มก่อน');m='translate'}tc.setMode(m)}
 function setMulti(on){multi=on}
 /* ---------- build tools ---------- */
-function setTool(t,quiet){tool=t;document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.tool===t));
+const EDITS=['move','scale','select','paint'];let layDirty=true;
+function setTool(t,quiet){tool=t;document.querySelectorAll('#etools [data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===t));const md=EDITS.includes(t)?'edit':t;document.body.dataset.mode=md;document.querySelectorAll('#tools button').forEach(b=>b.classList.toggle('on',b.dataset.edit?md==='edit':b.dataset.tool===t));layDirty=true;
   setMulti(t==='select');if(t==='scale')setMode('scale');else setMode('translate');
   if(t==='build'||t==='del'||t==='paint')setSel([]);else setSel(sels);
   ghost.visible=false;hov=null;paint();R.domElement.style.cursor=t==='build'?'crosshair':'';if(!quiet)SFX.click();
@@ -713,13 +796,13 @@ function placeBrush(){if(testing||!ghost.visible)return;if(group.children.length
   if(!RM)m.userData.anim={t0:performance.now(),y:m.position.y,h:.35};push();SFX.add();tut('add');refreshGhost()}
 function rotateBrush(axis){brushQ.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...axis),Math.PI/2));const e=new THREE.Euler().setFromQuaternion(brushQ);e.set(...[e.x,e.y,e.z].map(a=>Math.round(a/(Math.PI/2))*(Math.PI/2)));brushQ.setFromEuler(e);updGhostLook();SFX.click()}
 function setBrush(k,quiet){const d=SH[k],had=SH[brush.t].ds;brush.key=k;brush.t=d.as||k;brush.h=!!d.hole;const ds=SH[brush.t].ds;if(ds)brush.s=ds.slice();else if(had)brush.s=[1,1,1];
-  renderShapes();renderSizes();updGhostLook();if(tool!=='build')setTool('build',quiet);if(!quiet)SFX.click()}
+  renderShapes();renderSizes();renderChips();updGhostLook();if(tool!=='build')setTool('build',quiet);if(!quiet)SFX.click()}
 const SIZES=[['ทั่วไป',['1×1×1',1,1,1],['2×1×1',2,1,1],['1×2×1',1,2,1],['2×1×2',2,1,2],['2×2×2',2,2,2],['ชิ้นเล็ก ½',.5,.5,.5],['จิ๋ว ¼',.25,.25,.25]],
  ['แผ่นพื้น หลังคา',['2×½×2',2,.5,2],['3×½×3',3,.5,3],['4×½×4',4,.5,4],['บาง 2×¼×2',2,.25,2],['บางมาก 2×0.1×2',2,.1,2],['บางมาก 4×0.1×3',4,.1,3],['กระดาษ 3×0.05×3',3,.05,3]],
  ['ผนัง ใบเรือ',['2×2×½',2,2,.5],['4×2×½',4,2,.5],['บาง 2×2×¼',2,2,.25],['บางมาก 2×2×0.1',2,2,.1],['บางมาก 4×3×0.1',4,3,.1],['กระดาษ 2×3×0.05',2,3,.05]],
  ['เสา คาน แท่ง',['เสา ½×2×½',.5,2,.5],['เสา 1×3×1',1,3,1],['เสาผอม ¼×3×¼',.25,3,.25],['คาน 4×½×1',4,.5,1],['คาน 6×½×1',6,.5,1],['คาน 8×1×1',8,1,1],['แท่ง 3×0.1×0.1',3,.1,.1],['ไม้ค้ำ 0.1×2×0.1',.1,2,.1]],
  ['ใหญ่พิเศษ',['3×3×3',3,3,3],['4×1×4',4,1,4],['6×1×4',6,1,4],['8×½×8',8,.5,8]]];
-function renderSizes(){$('sizes').innerHTML=SIZES.map(([g,...L],a)=>'<div class="szh">'+g+'</div>'+L.map(([n,...v],b)=>'<button data-v="'+v.join()+'" class="'+(v.join()===brush.s.join()?'on':'')+'">'+n+'</button>').join('')).join('');[0,1,2].forEach(i=>{if(document.activeElement!==$('b'+i))$('b'+i).value=brush.s[i]})}
+function renderSizes(){$('sizes').innerHTML=SIZES.map(([g,...L],a)=>'<div class="szh">'+g+'</div>'+L.map(([n,...v],b)=>'<button data-v="'+v.join()+'" class="'+(v.join()===brush.s.join()?'on':'')+'">'+n+'</button>').join('')).join('');[0,1,2].forEach(i=>{if(document.activeElement!==$('b'+i))$('b'+i).value=brush.s[i]});renderChips()}
 function actOn(m){if(testing)return;
   if(tool==='del'){if(!m)return;const U=unitOf(m);hov=null;setSel([]);U.forEach(x=>{x.material.dispose();if(x.userData.cut)x.geometry.dispose();group.remove(x)});push();SFX.del();return}
   if(tool==='paint'){if(!m)return;if(isM()){unitOf(m).forEach(x=>{if(SH[x.userData.t].decor)return;x.userData.m=curMat;setLook(x)});push();SFX.click();return}unitOf(m).forEach(x=>{if(x.userData.h)x.userData.colorKeep=new THREE.Color(color).getHex();else x.material.color.set(color)});push();SFX.click();return}
@@ -740,16 +823,16 @@ function setSound(on){sound=on;$('bSound').textContent='เสียง: '+(on?'
 
 /* ---------- tutorial ---------- */
 const TUT=[
- {t:'เครื่องมือ "สร้าง" เปิดอยู่แล้ว เลือก "กล่อง" ที่แถบล่าง แล้วคลิกบนพื้นเพื่อวางบล็อกแรก',el:'#shapes [data-t=box]',ev:'add'},
- {t:'คลิกที่ด้านข้างของกล่อง จะมีบล็อกใหม่มาติดกันพอดี',el:null,ev:'add'},
- {t:'คลิกที่ด้านบนของกล่องอันซ้าย เพื่อวางซ้อนให้เป็นรูปตัว L',el:null,ev:'add'},
- {t:'กดปุ่มกล้อง "หน้า" มุมขวาบน แล้วเทียบกับภาพด้านหน้าในใบงาน',el:'[data-cam=front]',ev:'cam'},
- {t:'วางผิดใช้เครื่องมือ "ลบ" คลิกบล็อกที่ไม่เอาได้ พอครบแล้วกด "ตรวจคำตอบ"',el:'#bCheck',ev:'check'}];
-let ts=-1;
-function tutShow(){document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));const c=$('coach');if(lv!==0||ts<0||ts>=TUT.length){c.hidden=true;return}
+ {t:'ปุ่ม "วาง" เปิดอยู่แล้ว เลือกชิ้น "กล่อง" แล้วแตะพื้นเพื่อวางบล็อกแรก',el:'#shapes [data-t=box]',ev:'add'},
+ {t:'แตะที่ด้านข้างของกล่อง จะมีบล็อกใหม่มาติดกันพอดี',el:null,ev:'add'},
+ {t:'แตะที่ด้านบนของกล่องอันซ้าย เพื่อวางซ้อนให้เป็นรูปตัว L',el:null,ev:'add'},
+ {t:'กดมุมมอง "หน้า" ที่มุมขวาบน แล้วเทียบกับภาพด้านหน้าในใบงาน',el:'[data-cam=front]',ev:'cam'},
+ {t:'วางผิดกด "ลบ" แล้วแตะบล็อกที่ไม่เอาได้ พอครบแล้วกด "ตรวจคำตอบ"',el:'#bCheck',ev:'check'}];
+let ts=-1,tourI=-1;
+function tutShow(){document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));const c=$('coach');if(lv!==0||ts<0||ts>=TUT.length||tourI>=0){c.hidden=true;return}
   c.hidden=false;$('coachStep').textContent='ด่านฝึก · ขั้น '+(ts+1)+' จาก '+TUT.length;$('coachTxt').textContent=TUT[ts].t;
   if(TUT[ts].el==='#shapes [data-t=box]'&&tab!=='พื้นฐาน'){tab='พื้นฐาน';renderShapes()}
-  const el=TUT[ts].el&&document.querySelector(TUT[ts].el);if(el)el.classList.add('pulse')}
+  let el=TUT[ts].el&&document.querySelector(TUT[ts].el);if(el&&!el.offsetParent)el=el.closest('#shapes')?$('cpPiece'):el.closest('#cams')?$('bEye'):null;if(el)el.classList.add('pulse')}
 function tut(ev){if(lv!==0||ts<0||ts>=TUT.length)return;if(TUT[ts].ev===ev){ts++;SFX.ok();if(ts>=TUT.length)toast('ผ่านการสอนแล้ว ลุยด่าน 1 ได้เลย');setTimeout(tutShow,ev==='add'?50:0)}}
 const tutRefresh=()=>{if(ts>=0&&ts<TUT.length)tutShow()};
 
@@ -760,7 +843,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,RM?ms*.2:ms));
 const tween=(ms,f)=>new Promise(res=>{ms=RM?ms*.2:ms;const t0=performance.now();(function st(now){const p=Math.min(1,(now-t0)/ms);f(p);if(p<1)requestAnimationFrame(st);else res()})(t0)});
 function solidSpecs(){return group.children.map(specOfLive)}
 function material(){const V=voxels(solidSpecs());return V.size?matStats(V).cost:0}
-function matMeter(){const L=LV[lv];if(!L||!L.type)return;const m=material(),b=L.budget;if(L.free){$('mMat').textContent='ไม่จำกัด';$('mBar').style.width='0%';return}$('mMat').textContent=(Math.round(m*10)/10)+' / '+b+' เหรียญ'+(m>b+1e-6?' (เกิน)':'');$('mBar').style.width=Math.min(100,m/b*100)+'%';$('mBar').classList.toggle('over',m>b+1e-6)}
+function matMeter(){const L=LV[lv];if(!L||!L.type)return;const m=material(),b=L.budget;if(L.free){$('mMat').textContent='ไม่จำกัด';$('pMat').textContent='ไม่จำกัดงบ';$('mBar').style.width=$('pBar').style.width='0%';return}$('pMat').textContent='งบ '+(Math.round(m*10)/10)+' / '+b;$('pBar').style.width=Math.min(100,m/b*100)+'%';$('pBar').classList.toggle('over',m>b+1e-6);$('pBud').classList.toggle('over',m>b+1e-6);$('mMat').textContent=(Math.round(m*10)/10)+' / '+b+' เหรียญ'+(m>b+1e-6?' (เกิน)':'');$('mBar').style.width=Math.min(100,m/b*100)+'%';$('mBar').classList.toggle('over',m>b+1e-6)}
 function labelMesh(txt,col,w){const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');x.fillStyle=col;x.font='600 64px Kanit, sans-serif';const mw=x.measureText(txt).width;if(mw>496)x.font='600 '+Math.floor(64*496/mw)+'px Kanit, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,64);
   const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/4),new THREE.MeshBasicMaterial({map:Object.assign(new THREE.CanvasTexture(c),{colorSpace:THREE.SRGBColorSpace}),transparent:true,toneMapped:false}));m.rotation.x=-Math.PI/2;m.raycast=()=>{};return m}
 function spriteLabel(txt,bg,fg){const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');x.font='600 44px Kanit, sans-serif';const w=Math.min(250,x.measureText(txt).width+44);x.fillStyle=bg;x.beginPath();x.roundRect((256-w)/2,14,w,68,30);x.fill();x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,49);
@@ -1408,10 +1491,10 @@ async function runMission(){const L=LV[lv],mine=solidSpecs();if(L.free)return sa
   }catch(e){console.warn(e)}
   testing=false;document.querySelectorAll('#bCheck,#tools,#hotbar').forEach(e=>e.style.pointerEvents='');
   showMissionResult(st,big,title,msg,rows)}
-function showMissionResult(st,big,title,msg,rows){$('resPct').textContent=big;$('resStars').innerHTML=[0,1,2].map(i=>'<span class="'+(i<st?'y':'')+'">★</span>').join('');$('resT').textContent=title;$('resMsg').textContent=msg;
+function showMissionResult(st,big,title,msg,rows){countFail(st);$('resPct').textContent=big;$('resStars').innerHTML=[0,1,2].map(i=>'<span class="'+(i<st?'y':'')+'">★</span>').join('');$('resT').textContent=title;$('resMsg').textContent=msg;
   $('cmp').innerHTML='<div class="stats">'+rows.map(([a,b])=>'<div><span>'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('')+'</div>';
   if(st>(prog.stars[LV[lv].id]||0)){prog.stars[LV[lv].id]=st;store.set('prog',prog)}
-  if(student&&API_URL)api('score',{room:student.room,no:student.no,name:student.name,level:lv,levelName:LV[lv].n,stars:st,pct:0,image:snapshot(st,big),model:hist[hi]||serialize()}).then(r=>toast(r&&r.ok?'ส่งคะแนนและชิ้นงานให้ครูแล้ว':'ส่งไม่สำเร็จ ลองกดทดสอบอีกครั้ง'));
+  if(student&&API_URL)sendScore({room:student.room,no:student.no,name:student.name,level:lv,levelName:LV[lv].n,stars:st,pct:0,image:snapshot(st,big),model:hist[hi]||serialize()});
   const canNext=TEACH||st>0||(prog.stars[LV[lv].id]||0)>0;$('bNext').style.display=lv<LV.length-1?'':'none';$('bNext').disabled=!canNext;$('bNext').textContent=canNext?'ด่านต่อไป':'ได้ 1 ดาวก่อนถึงไปต่อได้';$('bDiff').style.display='none';
   $('ovRes').hidden=false;const card=$('resCard');card.classList.remove('shake');if(st===3){SFX.win();confetti()}else if(st>0)SFX.ok();else{void card.offsetWidth;card.classList.add('shake')}
   header();$('bBack').focus()}
@@ -1430,7 +1513,7 @@ function snapshot(st,pct){try{if(!group.children.length)return'';const W=640,H=4
 /* ---------- login ---------- */
 let lg={room:null,no:null,stars:null,auto:false};
 const cleanName=t=>String(t||'').replace(/\s+/g,' ').trim().slice(0,60);
-function mergeStars(arr){if(!arr||typeof arr!=='object')return;let ch=false;const put=(L,v)=>{v=+v||0;if(L&&v>(prog.stars[L.id]||0)){prog.stars[L.id]=v;ch=true}};if(Array.isArray(arr))arr.forEach((v,i)=>put(LV[i],v));else LV.forEach(L=>put(L,arr[L.n]));if(ch){store.set('prog',prog);header()}}
+function mergeStars(arr){if(!arr||typeof arr!=='object')return;let ch=false;const put=(L,v)=>{v=+v||0;if(L&&v>(prog.stars[L.id]||0)){prog.stars[L.id]=v;ch=true}};if(Array.isArray(arr))arr.forEach((v,i)=>put(LV[i],v));else LV.forEach(L=>put(L,arr[lvKey(L)]));if(ch){store.set('prog',prog);header()}}
 function showWho(){$('hdWho').hidden=!student;if(student)$('whoTxt').textContent=student.name+' · '+student.room+' เลขที่ '+student.no}
 function renderLogin(){$('lgRoom').innerHTML=ROOMS.map(r=>'<button data-r="'+r+'" class="'+(lg.room===r?'on':'')+'">'+r+'</button>').join('');
   $('lgNo').innerHTML=Array.from({length:MAX_NO},(_,i)=>i+1).map(n=>'<button data-n="'+n+'" class="'+(lg.no===n?'on':'')+'">'+n+'</button>').join('');
@@ -1446,20 +1529,42 @@ function showLogin(){const o=$('ovLogin');o.hidden=false;$('lgBack').hidden=!stu
 function startAs(stu){student=stu;uid=stu.room+'_'+stu.no;gset('student',stu);const nm=gget('names')||{};nm[uid]=stu.name;gset('names',nm);
   prog=Object.assign({stars:{},hint:{}},store.get('prog')||{});if(lg.stars)mergeStars(lg.stars);
   openLevel(lastLevel());
-  $('ovLogin').hidden=true;showWho();header();SFX.ok();
-  api('login',{room:stu.room,no:stu.no,name:stu.name}).then(r=>{if(r&&r.ok)mergeStars(r.stars)})}
-function logout(){student=null;uid='guest';gset('student',null);showWho();showLogin()}
+  $('ovLogin').hidden=true;showWho();header();SFX.ok();maybeTour();
+  hello()}
+function logout(){flush();student=null;saveState('');uid='guest';gset('student',null);showWho();showLogin()}
 
 /* ---------- levels ---------- */
+/* ---------- เซฟงานค้างและดาวขึ้น Sheet (เน็ตหลุดก็ส่งซ้ำเอง) ---------- */
+const lvKey=L=>L.id==='tut'?'ด่านฝึก':L.n,nowT=()=>Date.now()+(+gget('skew')||0),online=()=>!!(student&&API_URL);
+const who=()=>({room:student.room,no:student.no,name:student.name});let syncT=0,syncF=0,syncing=false,sendQ=null;
+function saveState(t){$('mnSave').textContent=online()?t:'';$('mnSave').hidden=!online()}
+function saveDraft(id,s){const k='draft_'+id,old=store.get(k)||'[]';store.set(k,s);if(old===s||uid==='guest')return;const D=store.get('dts')||{},Q=store.get('dq')||{};D[id]=nowT();Q[id]=1;store.set('dts',D);store.set('dq',Q);if(online()){saveState('กำลังเซฟ…');clearTimeout(syncT);syncF=syncF||Date.now();syncT=setTimeout(flush,Math.max(1000,Math.min(40000,180000-(Date.now()-syncF))))}}
+function draftItems(){const Q=store.get('dq')||{},D=store.get('dts')||{};return LV.filter(L=>Q[L.id]).map(L=>({n:lvKey(L),m:store.get('draft_'+L.id)||'[]',t:D[L.id]||1,id:L.id}))}
+async function flush(){if(!online()||syncing)return;clearTimeout(syncT);syncF=0;syncing=true;const me=uid,W=who();let ok=true;try{
+  const P=store.get('pend')||{};for(const id of Object.keys(P)){const q=P[id],r=await api('score',Object.assign({},q,W));if(me!==uid)return;if(r&&(r.ok||/ไม่ถูกต้อง/.test(r.error||''))){const N=store.get('pend')||{};if(N[id]&&N[id].k===q.k){delete N[id];store.set('pend',N)}}else{ok=false;break}}
+  const I=draftItems();if(ok&&I.length){const r=await api('draft',Object.assign({items:I.map(({n,m,t})=>({n,m,t}))},W));if(me!==uid)return;if(r&&r.ok){const Q=store.get('dq')||{},D=store.get('dts')||{};I.forEach(q=>{if((D[q.id]||1)===q.t)delete Q[q.id]});store.set('dq',Q)}else ok=false}
+  }finally{syncing=false}
+  if(!online())return;const left=Object.keys(store.get('pend')||{}).length+draftItems().length;if(left){syncT=setTimeout(flush,ok?8000:30000);if(!ok)saveState('⚠ เน็ตหลุด เก็บไว้ในเครื่องก่อน เดี๋ยวส่งให้เอง')}else saveState('✓ เซฟเข้า Sheet แล้ว '+new Date().toTimeString().slice(0,5)+' น.')}
+function sendScore(q,again){const id=LV[lv].id,me=uid,k=nowT(),P=store.get('pend')||{},slim=Object.assign({},q,{image:'',k});if(!P[id]||P[id].stars<=slim.stars){P[id]=slim;store.set('pend',P)}
+  api('score',q).then(r=>{if(r&&r.ok){if(me===uid){const N=store.get('pend')||{};if(N[id]&&N[id].k===k){delete N[id];store.set('pend',N)}}toast('ส่งคะแนนและชิ้นงานให้ครูแล้ว');if(me===uid)flush()}else if(me===uid){toast('เน็ตหลุด เก็บดาวไว้แล้ว เดี๋ยวส่งให้ครูเอง');saveState('⚠ เน็ตหลุด เก็บไว้ในเครื่องก่อน เดี๋ยวส่งให้เอง');clearTimeout(syncT);syncT=setTimeout(flush,15000)}})}
+async function pullAll(r){if(!r||!r.ok)return false;const me=uid;if(r.now)gset('skew',Math.round(r.now-Date.now()));mergeStars(r.stars);
+  const up={};LV.forEach(L=>{const v=prog.stars[L.id]||0;if(!L.free&&v>(+(r.stars||{})[lvKey(L)]||0))up[lvKey(L)]=v});if(Object.keys(up).length)api('sync',Object.assign({stars:up},who()));
+  const q=await api('drafts',who());if(me!==uid||!q||!q.ok)return true;const D=store.get('dts')||{},Q=store.get('dq')||{};let cur=false;
+  LV.forEach(L=>{const S=(q.drafts||{})[lvKey(L)],loc=store.get('draft_'+L.id)||'[]';if(!D[L.id]&&loc!=='[]'){D[L.id]=1;Q[L.id]=1}
+    if(S&&S[0]>(D[L.id]||0)&&S[1]!==loc){try{if(!Array.isArray(JSON.parse(S[1])))return}catch(e){return}if(L.id===LV[lv].id){if(testing||hist.length>1)return;cur=true}if(loc!=='[]')store.set('old_'+L.id,loc);store.set('draft_'+L.id,S[1]);D[L.id]=S[0];delete Q[L.id]}});
+  store.set('dts',D);store.set('dq',Q);if(cur){hist=[];hi=-1;load(store.get('draft_'+LV[lv].id)||'[]');push();ts=-1;tutShow();toast('เอางานที่เซฟไว้กลับมาให้แล้ว')}flush();return true}
+function hello(){if(!online())return;const me=uid;saveState('กำลังต่อ Google Sheet…');api('login',who()).then(r=>{if(me!==uid)return;if(r&&r.ok)pullAll(r);else{saveState('⚠ เน็ตหลุด เก็บไว้ในเครื่องก่อน เดี๋ยวส่งให้เอง');setTimeout(()=>{if(me===uid)hello()},30000)}})}
+addEventListener('online',()=>flush());document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+
 const NLV=LV.filter(L=>!L.free).length-1,starsOf=i=>+prog.stars[LV[i].id]||0,unlocked=i=>TEACH||i<=1||!!LV[i].type||starsOf(i-1)>0;
 function lastLevel(){const i=LV.findIndex(L=>L.id===store.get('last'));return i>=0&&unlocked(i)?i:0}
-function header(){let tot=0,pass=0;for(let i=1;i<LV.length;i++){if(LV[i].free)continue;const v=starsOf(i);tot+=v;if(v>=1)pass++}$('hdStars').innerHTML='ผ่าน '+pass+'/'+NLV+' ด่าน · <b>★</b> '+tot;$('hdLv').textContent=LV[lv].free?'สนามเล่น':lv?'ด่าน '+lv+' / '+NLV:'ด่านฝึก'}
+function header(){let tot=0,pass=0;for(let i=1;i<LV.length;i++){if(LV[i].free)continue;const v=starsOf(i);tot+=v;if(v>=1)pass++}$('hdStars').innerHTML=$('mnStars').innerHTML='ผ่าน '+pass+'/'+NLV+' ด่าน · <b>★</b> '+tot;$('pNm').textContent=LV[lv].free?'สร้างอิสระ':LV[lv].sn;$('pBud').hidden=!LV[lv].type;$('hdLv').textContent=LV[lv].free?'สนามเล่น':lv?'ด่าน '+lv+' / '+NLV:'ด่านฝึก'}
 function showIso(on){$('isoBox').style.display=on?'':'none';$('bHint').style.display=on?'none':''}
-function openLevel(i){lv=i;clearDiff();endMission();const L=LV[i];$('lvName').textContent=L.n;const isM=!!L.type;
+function openLevel(i){if(i!==lv&&draftItems().length)setTimeout(flush,300);lv=i;clearDiff();endMission();const L=LV[i];$('lvName').textContent=L.n;const isM=!!L.type;
   $('mission').hidden=!isM;$('lvKind').textContent=isM?'ภารกิจออกแบบ · คิดเองได้หลายแบบ':'ใบงาน · ต่อให้ได้ภาพฉายตามนี้';document.querySelector('.views').style.display=isM?'none':'';$('bpNote').style.display=isM?'none':'';$('bCheck').textContent=L.free?'เริ่มเล่น':isM?'ทดสอบ':'ตรวจคำตอบ';
   if(isM){$('mDesc').textContent=L.desc;$('mGoals').innerHTML=L.goals.map(([a,b])=>'<li><b>'+a+'</b>'+b+'</li>').join('')}
   else{const vs=viewScene(L.s);[['vFront','front'],['vSide','side'],['vTop','top'],['vIso','iso']].forEach(([id,k])=>drawView($(id),vs,k))}
-  setupMission(L);showIso(!isM&&!!prog.hint[L.id]);if(isM)$('bHint').style.display='none';hist=[];hi=-1;load(store.get('draft_'+L.id)||'[]');push();header();store.set('last',L.id);ts=i===0&&!group.children.length?0:-1;tutShow()}
+  setupMission(L);tipState(false);renderChips();closePane();layDirty=true;showIso(!isM&&!!prog.hint[L.id]);if(isM)$('bHint').style.display='none';hist=[];hi=-1;load(store.get('draft_'+L.id)||'[]');push();header();store.set('last',L.id);ts=i===0&&!group.children.length?0:-1;tutShow()}
 function check(flipped){if(testing)return;clearDiff();if(LV[lv].type)return runMission();
   const mine=group.children.map(specOfLive);if(!mine.some(s=>!s.h&&!SH[s.t].decor))return toast('ยังไม่มีชิ้นงานเลย');
   const VS=scoreViews(LV[lv].s,mine),mn=Math.min(...VS),pct=Math.round(mn*100);
@@ -1473,24 +1578,21 @@ function check(flipped){if(testing)return;clearDiff();if(LV[lv].type)return runM
   const cv=cmp.querySelectorAll('canvas'),a=viewScene(LV[lv].s),b=viewScene(mine);
   ['front','side','top'].forEach((k,i)=>{cv[i].width=cv[i].height=cv[i+3].width=cv[i+3].height=300;drawView(cv[i],a,k);drawView(cv[i+3],b,k)});
   if(st>(prog.stars[LV[lv].id]||0)){prog.stars[LV[lv].id]=st;store.set('prog',prog)}
-  if(student&&API_URL)api('score',{room:student.room,no:student.no,name:student.name,level:lv,levelName:LV[lv].n,stars:st,pct,image:snapshot(st,pct+'%'),model:JSON.stringify(mine)}).then(r=>toast(r&&r.ok?'ส่งคะแนนและชิ้นงานให้ครูแล้ว':'ส่งไม่สำเร็จ ลองกดตรวจอีกครั้ง'));
+  if(student&&API_URL)sendScore({room:student.room,no:student.no,name:student.name,level:lv,levelName:LV[lv].n,stars:st,pct,image:snapshot(st,pct+'%'),model:JSON.stringify(mine)});
   const canNext=TEACH||lv===0||st>0||(prog.stars[LV[lv].id]||0)>0;$('bNext').style.display=lv<LV.length-1?'':'none';$('bNext').disabled=!canNext;$('bNext').textContent=canNext?'ด่านต่อไป':'ได้ 1 ดาวก่อนถึงไปต่อได้';$('bDiff').style.display=st<3?'':'none';tut('check');
-  $('ovRes').hidden=false;const card=$('resCard');card.classList.remove('shake');
+  countFail(st);$('ovRes').hidden=false;const card=$('resCard');card.classList.remove('shake');
   if(st===3){SFX.win();confetti()}else if(st>0)SFX.ok();else{SFX.bad();void card.offsetWidth;card.classList.add('shake')}
   $('bBack').focus();header();
 }
+const CATS=[['bp','ใบงานต่อตามแบบ','#2f6bff'],['boat','เรือ','#0e9fc9'],['bridge','สะพาน','#b5651d'],['guard','บ้านและบังเกอร์','#ef476f'],['nature','สู้ภัยธรรมชาติ','#12a893'],['mech','กลไกและการทดลอง','#8a5cf6'],['play','เล่นอิสระ','#f0a800']];
+const LICON={tut:'🎓',stairs:'🪜',house:'🏠',rocket:'🚀',tree:'🌳',boat:'🚢',boat2:'🌊',boat3:'🪨',sail:'⛵',sail2:'🌉',sail3:'🗿',bombboat:'💣',sail4:'🌬️',sail5:'🧭',sail6:'🏁',br1:'🚶',br2:'🚗',br3:'🛡️',sun:'☀️',storm:'🌪️',bigrocket:'🚀',boulder:'🪨',meteor:'☄️',blitz:'💥',tower:'🗼',flood:'💧',snow:'❄️',quake:'🏢',dam:'🧱',balance:'⚖️',catch:'🧺',marble:'🔮',domino:'🔔',egg:'🥚',sand:'🎮'};
+const catOf=L=>!L.type?'bp':L.free?'play':L.type==='boat'||L.type==='bridge'?L.type:['sun','storm','rocket','boulder'].includes(L.type)?'guard':['wind','flood','snow','quake','dam'].includes(L.type)?'nature':'mech';
 function levelMap(){
-  const nc=innerWidth<560?4:7,rowsN=Math.ceil(LV.length/nc),Hm=rowsN*128+20,Wm=nc*86,P=LV.map((_,i)=>{const r=Math.floor(i/nc),c=i%nc;return[43+(r%2?nc-1-c:c)*86,64+r*128]});
-  let path='M'+P[0].join(' ');for(let i=1;i<P.length;i++)path+=(i%nc?' L':' C'+(P[i-1][0]+(Math.floor(i/nc)%2?34:-34))+' '+(P[i-1][1]+40)+' '+(P[i][0]+(Math.floor(i/nc)%2?34:-34))+' '+(P[i][1]-40)+' ')+P[i].join(' ');
-  const lock='<path d="M-7 -1 V-6 A7 7 0 0 1 7 -6 V-1" fill="none" stroke="#fff" stroke-width="3"/><rect x="-10" y="-2" width="20" height="14" rx="3" fill="#fff"/>';
-  $('map').innerHTML='<svg viewBox="0 0 '+Wm+' '+Hm+'" role="img" aria-label="แผนที่ด่าน"><path d="'+path+'" fill="none" stroke="#ffc93c" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 18"/>'+P.map(([x,y],i)=>{const u=unlocked(i),s=starsOf(i),cur=i===lv;
-    return '<g class="node" data-i="'+i+'" tabindex="'+(u?0:-1)+'" role="button" aria-label="'+LV[i].n+(u?'':' ล็อกอยู่')+'" transform="translate('+x+','+y+')" style="'+(u?'':'cursor:not-allowed')+'">'
-      +'<circle r="26" fill="'+(u?(LV[i].type?'#ff6b4a':s?'#12a893':'#2f6bff'):'#9aa6c4')+'" stroke="'+(cur?'#ffc93c':'#fff')+'" stroke-width="'+(cur?6:3)+'"/>'
-      +(u?'<text text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="Kanit,sans-serif" font-size="'+(i?21:14)+'" font-weight="600">'+(LV[i].free?'🎮':i?i:'ฝึก')+'</text>':lock)
-      +'<text y="44" text-anchor="middle" fill="currentColor" font-size="13" paint-order="stroke" stroke="var(--panel)" stroke-width="6" stroke-linejoin="round">'+(LV[i].sn||LV[i].n)+'</text>'
-      +'<text y="-32" text-anchor="middle" font-size="14"><tspan fill="#f0a800">'+'★'.repeat(s)+'</tspan><tspan fill="#c9d3e6">'+'★'.repeat(3-s)+'</tspan></text></g>'}).join('')+'</svg>';
-  $('mapNote').textContent=TEACH?'โหมดครู: เปิดทุกด่าน':'ผ่านด่าน (ได้อย่างน้อย 1 ดาว) เพื่อปลดล็อกด่านถัดไป';$('ovLv').hidden=false}
-function pickLevel(i){if(!unlocked(i)){SFX.bad();return toast('ผ่านด่านก่อนหน้าก่อนนะ')}$('ovLv').hidden=true;SFX.click();openLevel(i)}
+  $('map').innerHTML=CATS.map(([k,n,c])=>{const I=LV.map((_,i)=>i).filter(i=>catOf(LV[i])===k);if(!I.length)return'';const G=I.filter(i=>i&&!LV[i].free);
+    return'<section class="lvg" style="--c:'+c+'"><h3><span>'+n+'</span>'+(G.length?'<small>ผ่าน '+G.filter(i=>starsOf(i)>0).length+' จาก '+G.length+' · ★ '+G.reduce((a,i)=>a+starsOf(i),0)+'</small>':'')+'</h3><div class="lvr">'+I.map(i=>{const u=unlocked(i),q=starsOf(i);
+      return'<button class="node'+(i===lv?' cur':'')+(u?'':' lock')+'" data-i="'+i+'" aria-label="'+LV[i].n+(u?'':' ล็อกอยู่')+'"><small>'+(LV[i].free?'':i||'')+'</small><em>'+(u?LICON[LV[i].id]||'⭐':'🔒')+'</em>'+LV[i].sn+(LV[i].free?'':'<i><b>'+'★'.repeat(q)+'</b>'+'★'.repeat(3-q)+'</i>')+'</button>'}).join('')+'</div></section>'}).join('');
+  $('mapNote').textContent=TEACH?'โหมดครู: เปิดทุกด่าน':'เลือกด่านไหนก่อนก็ได้ มีแค่ใบงานต่อตามแบบที่ต้องผ่านด่านก่อนหน้า';$('ovLv').hidden=false;const c=$('map').querySelector('.cur');if(c)c.scrollIntoView({block:'center'})}
+function pickLevel(i){if(!unlocked(i)){SFX.bad();return toast('ผ่านด่านก่อนหน้าก่อนนะ')}$('ovLv').hidden=true;SFX.click();openLevel(i);setInfo(i>0)}
 
 /* ---------- UI wiring ---------- */
 const toyIcon={};function toyIc(k){if(toyIcon[k])return toyIcon[k];const sc=new THREE.Scene(),m=new THREE.Mesh(TOYG[k],toyMat()),d=TOYS[k].s;m.scale.fromArray(d);sc.add(m,new THREE.HemisphereLight(0xffffff,0x99aabb,2.2));const l=new THREE.DirectionalLight(0xffffff,2);l.position.set(3,6,4);sc.add(l);const R0=Math.hypot(...d)/2,c=new THREE.PerspectiveCamera(28,1,.01,100);c.position.set(.6,.45,1.2).normalize().multiplyScalar(R0/Math.sin(14*D2R)*1.02);c.lookAt(0,0,0);off.setSize(112,112,false);off.setRenderTarget(null);off.setClearColor(0,0);off.render(sc,c);const cv=document.createElement('canvas');cv.width=cv.height=112;cv.getContext('2d').drawImage(off.domElement,0,0);off.setSize(400,400,false);return toyIcon[k]=cv.toDataURL()}
@@ -1498,18 +1600,19 @@ function renderShapes(){$('tabs').innerHTML=GROUPS.map(g=>'<button data-g="'+g+'
   $('shapes').innerHTML=Object.entries(SH).filter(([,d])=>d.g===tab).map(([k,d])=>'<button data-t="'+k+'" class="'+(k===brush.key?'on':'')+'" style="--c:'+GCOL[d.g]+'">'+(d.toy?'<img alt="" src="'+toyIc(d.toy)+'">':'<svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"'+(d.dash?' stroke-dasharray="3 3"':'')+'><path d="'+d.ic+'"/></svg>')+d.n+'</button>').join('')}
 renderShapes();
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.g;renderShapes();SFX.click()};
-$('shapes').onclick=e=>{const b=e.target.closest('button');if(b){setBrush(b.dataset.t);tutRefresh()}};
+$('shapes').onclick=e=>{const b=e.target.closest('button');if(b){setBrush(b.dataset.t);closePane();tutRefresh()}};
 const COLORS=['#3d8bfd','#ef476f','#ffd166','#06d6a0','#8a5cf6','#ff7a1a','#dfe6ee','#3a3f47'];
 $('sw').innerHTML=COLORS.map((c,i)=>'<button aria-label="สี '+(i+1)+'" data-c="'+c+'" style="background:'+c+'"'+(i?'':' class="on"')+'></button>').join('');
-$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;color=b.dataset.c;$('sw').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SFX.click();ghostMat.color.set(brush.h?0x8b93a1:color);if(sels.length){sels.forEach(m=>{if(m.userData.h)m.userData.colorKeep=new THREE.Color(color).getHex();else m.material.color.set(color)});push()}};
+$('sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;color=b.dataset.c;$('sw').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));SFX.click();ghostMat.color.set(brush.h?0x8b93a1:color);if(sels.length){sels.forEach(m=>{if(m.userData.h)m.userData.colorKeep=new THREE.Color(color).getHex();else m.material.color.set(color)});push()}renderChips();closePane()};
 function renderMats(){$('mats').innerHTML='<span>วัสดุ</span>'+Object.entries(MATS).map(([k,M])=>'<button data-m="'+k+'" class="'+(k===curMat?'on':'')+'" title="'+M.tip+'"><i style="background:'+M.col+' url('+TEX[k].url+') center/cover"></i>'+M.n+(M.cost!==1?' ×'+M.cost:'')+'</button>').join('');
   $('matInfo').innerHTML=Object.entries(MATS).map(([k,M])=>'<div><i style="background:'+M.col+' url('+TEX[k].url+') center/cover"></i><span><b>'+M.n+'</b> · '+M.cost+' เหรียญ/ช่อง<small>'+M.tip+'</small></span></div>').join('')}
-function setMat(k){curMat=k;renderMats();if(!brush.h)ghostMat.color.set(MATS[k].col);if(sels.length){sels.forEach(m=>{if(m.userData.t!=='text'){m.userData.m=k;setLook(m)}});push()}SFX.click()}
-$('mats').onclick=e=>{const b=e.target.closest('button');if(b)setMat(b.dataset.m)};renderMats();
-$('tools').onclick=e=>{const b=e.target.closest('button');if(b)setTool(b.dataset.tool)};
-$('cams').onclick=e=>{const b=e.target.closest('button');if(b)camTo(b.dataset.cam)};
+function setMat(k){curMat=k;renderMats();renderChips();if(!brush.h)ghostMat.color.set(MATS[k].col);if(sels.length){sels.forEach(m=>{if(m.userData.t!=='text'){m.userData.m=k;setLook(m)}});push()}SFX.click()}
+$('mats').onclick=e=>{const b=e.target.closest('button');if(b){setMat(b.dataset.m);closePane()}};renderMats();
+$('tools').onclick=e=>{const b=e.target.closest('button');if(!b||(b.dataset.edit&&EDITS.includes(tool)))return;closePane();setTool(b.dataset.tool)};
+$('etools').onclick=e=>{const b=e.target.closest('[data-tool]');if(!b)return;setTool(b.dataset.tool);if(b.dataset.tool==='paint'){if(PH.matches)openPane('mat');toast('เลือก'+(isM()?'วัสดุ':'สี')+' แล้วแตะชิ้นในฉาก')}};
+$('cams').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bEye'){const o=$('cams').classList.toggle('open');b.setAttribute('aria-expanded',o);tutRefresh();return}camTo(b.dataset.cam);$('cams').classList.remove('open');$('bEye').setAttribute('aria-expanded',false)};
 $('bBrushRot').onclick=()=>{rotateBrush([0,1,0]);if(tool!=='build')setTool('build',true)};
-$('sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush.s=b.dataset.v.split(',').map(Number);renderSizes();updGhostLook();if(tool!=='build')setTool('build',true);SFX.click()};
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(!b)return;brush.s=b.dataset.v.split(',').map(Number);renderSizes();updGhostLook();if(tool!=='build')setTool('build',true);closePane();SFX.click()};
 [0,1,2].forEach(i=>$('b'+i).onchange=e=>{const v=parseFloat(e.target.value);if(!Number.isFinite(v))return;brush.s[i]=Math.min(16,Math.max(.05,Math.round(v*20)/20));renderSizes();updGhostLook()});
 $('bDiff').onclick=()=>{$('ovRes').hidden=true;showDiff()};$('bDiffOff').onclick=clearDiff;
 [0,1,2].forEach(i=>{const a='xyz'[i];
@@ -1518,10 +1621,10 @@ $('bDiff').onclick=()=>{$('ovRes').hidden=true;showDiff()};$('bDiffOff').onclick
 $('txt').oninput=e=>{const m=single();if(!m||m.userData.t!=='text')return;const s=cleanTxt(e.target.value);if(!s)return;m.userData.txt=s;m.userData.base=textGeo(s);m.geometry=m.userData.base;floorClamp(m);setSel([m])};
 $('txt').onchange=()=>push();
 $('bHole').onclick=toggleHole;
-$('abar').onclick=e=>{const b=e.target.closest('button');if(!b)return;({clone,rotY:()=>rot([0,1,0]),rotX:()=>rot([1,0,0]),rotZ:()=>rot([0,0,1]),drop:dropDown,group:groupSel,ungroup:ungroupSel,del})[b.dataset.act]()};
+$('abar').onclick=e=>{const b=e.target.closest('button');if(!b)return;({clone,rotY:()=>rot([0,1,0]),rotX:()=>rot([1,0,0]),rotZ:()=>rot([0,0,1]),drop:dropDown,group:groupSel,ungroup:ungroupSel,del,mat:()=>openPane('mat'),props:()=>openPane('props')})[b.dataset.act]()};
 $('bGrav').onclick=()=>{grav=!grav;store.set('grav',grav);$('bGrav').textContent='ตกลงอัตโนมัติ: '+(grav?'เปิด':'ปิด');$('bGrav').classList.toggle('on',grav);SFX.click()};
 if(store.get('grav')===false)$('bGrav').click();
-$('bAll').onclick=()=>{if(!['move','scale','select'].includes(tool))setTool('move',true);setSel([...group.children]);SFX.click()};$('bNone').onclick=()=>{setSel([]);SFX.click()};
+$('bAll').onclick=()=>{if(!['move','scale','select'].includes(tool))setTool('move',true);setSel([...group.children]);SFX.click()};$('bNone').onclick=()=>{setSel([]);SFX.click()};$('bAll').addEventListener('click',()=>closePane());
 $('bUndo').onclick=undo;$('bRedo').onclick=redo;$('coachSkip').onclick=()=>{ts=-1;tutShow()};
 $('bClear').onclick=()=>{if(!group.children.length)return;load('[]');push();SFX.del();toast('ล้างแล้ว กด "ย้อนกลับ" ถ้าเผลอ')};
 $('bHint').onclick=()=>{prog.hint[LV[lv].id]=true;store.set('prog',prog);showIso(true);SFX.click()};
@@ -1572,6 +1675,49 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;const k=e.ke
   else if(c&&k==='g'){e.preventDefault();e.shiftKey?ungroupSel():groupSel()}
   else if(k==='delete'||k==='backspace'){e.preventDefault();del()}
   else if(k==='b')setTool('build');else if(k==='w')setTool('move');else if(k==='r')setTool('scale');else if(k==='h')toggleHole();else if(/^[1-9]$/.test(k)){const b=$('shapes').querySelectorAll('button')[+k-1];if(b)setBrush(b.dataset.t)}});
+/* ---------- หน้าจอใหม่: แผงเลือก เมนู คำใบ้ สอนใช้ ---------- */
+const PH=matchMedia('(max-width:900px),(max-height:480px)');
+function openPane(p){if(p==='props'&&$('props').hidden)return;document.body.dataset.pane=p;setMenu(false);SFX.click()}
+function closePane(){delete document.body.dataset.pane}
+function setMenu(o){$('menu').hidden=!o;$('bMenu').setAttribute('aria-expanded',o)}
+function setInfo(o){document.body.classList.toggle('info',o);$('pill').setAttribute('aria-expanded',o);layDirty=true}
+function renderChips(){const d=SH[brush.key];if(!d)return;$('cpPiece').innerHTML=(d.toy?'<img alt="" src="'+toyIc(d.toy)+'">':'<svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="'+d.ic+'"/></svg>')+'<span>'+d.n+'</span>';
+  $('cpSize').innerHTML='<b>'+brush.s.map(v=>+v.toFixed(2)).join('×')+'</b><span>ขนาด</span>';
+  const M=MATS[curMat];$('cpMat').innerHTML=isM()?'<i style="background:'+M.col+' url('+TEX[curMat].url+') center/cover"></i><span>'+M.n+'</span>':'<i style="background:'+color+'"></i><span>สี</span>';
+  $('bMatI').hidden=!isM();$('pnMat').querySelector('.ph b').textContent=isM()?'เลือกวัสดุ':'เลือกสี';$('matInfo').querySelectorAll('div').forEach((e,i)=>{const k=Object.keys(MATS)[i];e.dataset.m=k;e.classList.toggle('on',k===curMat)})}
+$('chips3').onclick=e=>{const b=e.target.closest('button');if(b)openPane(b.dataset.pane)};
+$('matInfo').onclick=e=>{const b=e.target.closest('[data-m]');if(b&&PH.matches){setMat(b.dataset.m);closePane()}};
+$('scrim').onclick=closePane;document.querySelectorAll('.px').forEach(b=>b.onclick=closePane);
+$('bMore').onclick=()=>openPane('more');$('bMatI').onclick=()=>{const o=$('pnMat').classList.toggle('info2');$('bMatI').setAttribute('aria-expanded',o)};
+$('bMenu').onclick=e=>{e.stopPropagation();setMenu($('menu').hidden);SFX.click()};
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!['bSound','bQual'].includes(b.id))setMenu(false)});
+$('pill').onclick=()=>{setMenu(false);setInfo(!document.body.classList.contains('info'));SFX.click()};$('bInfoGo').onclick=()=>{setInfo(false);SFX.click()};
+R.domElement.addEventListener('pointerdown',()=>{setMenu(false);$('cams').classList.remove('open');$('pnMat').classList.remove('info2');if(PH.matches)setInfo(false)});
+const STEPS=[.05,.1,.25,.5,.75,1,1.5,2,2.5,3,3.5,4,5,6,7,8,10,12,14,16];
+document.querySelectorAll('.stp button').forEach(b=>b.onclick=()=>{const i=$(b.dataset.for),v=parseFloat(i.value)||1,n=b.dataset.d>0?STEPS.find(x=>x>v+1e-6):[...STEPS].reverse().find(x=>x<v-1e-6);if(!n)return;i.value=n;i.onchange({target:i});if(b.dataset.for[0]==='b'&&tool!=='build')setTool('build',true);SFX.click()});
+/* ฉากเต็มจอ แต่จัดให้ชิ้นงานอยู่กลางส่วนที่ไม่มีแผงบัง */
+const vw={x:0,y:0,k:1,tx:0,ty:0,tk:1,hid:null};
+function layView(){const hid=testing||!!play,w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;if(hid!==vw.hid){vw.hid=hid;document.body.classList.toggle('testing',hid);if(hid){setMenu(false);closePane()}layDirty=true}
+  if(layDirty||--layN<=0){layN=12;layDirty=false;let l=0,r=w,t=0,b=h;const dk=$('dock').getBoundingClientRect(),ls=PH.matches&&w>h;
+    const dh=ls?0:Math.round(h-dk.top-(PH.matches?0:12));if(dh!==vw.dh){vw.dh=dh;document.documentElement.style.setProperty('--dockh',dh+'px')}
+    if(!hid){t=60;if(ls)r=dk.left;else b=dk.top;if(!PH.matches){r=w-256;if(document.body.classList.contains('info'))l=306}}
+    vw.tx=w/2-(l+r)/2;vw.ty=h/2-(t+b)/2;vw.tk=Math.min(1.6,Math.max(1,Math.pow(h/(b-t),.55),.7*h/(r-l)))}
+  const q=RM?1:.16;let mv=false;for(const a of['x','y','k']){const d=vw['t'+a]-vw[a];if(d){vw[a]=ab(d)<(a==='k'?.002:.4)?vw['t'+a]:vw[a]+d*q;mv=true}}
+  if(mv||!cam.view||cam.view.fullWidth!==w||cam.view.fullHeight!==h){cam.fov=2*Math.atan(Math.tan(22.5*D2R)*vw.k)/D2R;cam.setViewOffset(w,h,vw.x,vw.y,w,h)}}
+/* คำใบ้หลังไม่ผ่านครบ 3 ครั้ง (ไม่หักดาว) */
+const TIPS={boat:'ทำเรือเป็นกล่องเปิดด้านบน พื้นบาง ผนังบาง ใช้ไม้ ข้างในยิ่งว่างยิ่งลอย ท้องเรือกว้างจะไม่คว่ำง่าย',sun:'ทำหลังคากว้างกว่าตุ๊กตา แล้วเติมผนังด้านซ้ายกับขวา เพราะตอนเช้าและเย็นแดดส่องเข้าด้านข้าง เปิดด้านหน้าไว้',br1:'ใช้คานไม้ยาวเต็มช่อง หนาครึ่งช่อง แล้ววางชิ้นสูงครึ่งช่องเป็นราวตามขอบทั้ง 2 ข้าง ราวช่วยรับแรงด้วย',boat2:'ทำขอบเรือให้สูงขึ้นอีก และให้เรือกว้าง คลื่นจะซัดข้ามขอบยากและเรือโคลงน้อยลง',storm:'ทำบ้านเตี้ย ฐานกว้าง ชิ้นติดกันแน่น ด้านขวาต้องมีผนัง ลองใช้หินที่ฐานให้หนัก หลังคาเอียงช่วยให้ลมผ่าน',br2:'ช่วงยาวจะแอ่น ทำคานด้านข้างให้สูงแทนการทำพื้นหนาทั้งแผ่น หรือตั้งเสาจากก้นเหวแบ่งครึ่งช่วง',boat3:'ของลงฝั่งขวาก่อน เรือต้องกว้างและเตี้ยถึงจะไม่พลิก ท้องเรือแบนช่วยได้มาก',br3:'ตั้งเสาหินจากก้นเหว 2 ถึง 3 ต้นให้แต่ละช่วงสั้น แล้วใช้เหล็กเป็นคานใต้ล้อ หินทนกด เหล็กทนดัด',sail:'ตัวเรือกว้างกันคว่ำ ใบเรือบางแต่แผ่นใหญ่ ตั้งกลางลำ ลำเรือยิ่งเตี้ยน้ำยิ่งต้านน้อย',sail2:'ใบเรือต้องเตี้ยกว่าสะพาน ให้ทำใบกว้างแทนใบสูง',sail3:'เรือต้องแคบกว่า 4 ช่อง ทำลำยาวแต่ไม่กว้าง แล้วใบเรือไม่ต้องสูงมาก',bombboat:'แบ่งเรือเป็นหลายห้อง ห้องหนึ่งแตก ห้องอื่นยังลอย ใช้เหล็กหรือหินบังตรงที่วางกล่อง',sail4:'ขอบเรือสูงกันคลื่น ท้องกว้างกันคว่ำ ใบเรือขนาดกลางพอ ลมกระโชกจะไม่ดันจนพลิก',sail5:'ครึ่งหลังลมดันด้านข้าง เรือต้องกว้าง และใบเรือไม่สูงเกินไป',sail6:'ใบเตี้ยลอดสะพาน ลำแคบกว่า 4.4 ช่อง ขอบสูงกันคลื่น ทำให้ครบทั้ง 3 อย่าง',bigrocket:'จรวดมาจากด้านขวาด้านเดียว ทำกำแพงหลายชั้นด้านขวา เว้นช่องว่างระหว่างชั้น ชั้นนอกรับแรงระเบิดแทน',tower:'ฐานกว้างและหนัก ยอดเรียวและเบา ใช้หินที่ฐาน ไม้หรือโฟมด้านบน',boulder:'ทำกำแพงหนาหรือทางลาดด้านขวา ใช้หินที่ฐาน กำแพงเอียงช่วยเบี่ยงหินให้กลิ้งข้ามได้',meteor:'หลังคา 2 ชั้นเว้นช่องว่าง ชั้นบนรับแรงแตกไปก่อน ชั้นล่างใช้เหล็กปิดตุ๊กตา',flood:'ทำแท่นสูงเกิน 3 ช่องครึ่ง ฐานกว้าง ใช้หินที่ฐานเพราะไม้จะลอยและถูกน้ำพัด',snow:'ใช้หลังคาทรงเอียง หิมะจะไหลลง ถ้าหลังคาแบนต้องหนาหรือใช้เหล็กเป็นคาน',balance:'น้ำหนัก × ระยะ ต้องเท่ากัน ฝั่งซ้ายคือ 12 × 4 = 48 ถ้าวางของหนัก 8 ต้องวางห่างจุดหมุน 6 ช่อง',quake:'ข้างล่างหนักและกว้าง ข้างบนเบาและแคบ ชิ้นติดกันหลายด้านจะหลุดยาก',catch:'ทำพื้นกว้างแล้วล้อมขอบสูง 1 ถึง 2 ช่อง ปูโฟมข้างใน ลูกบอลจะเด้งน้อย',marble:'เริ่มวางแผ่นใต้จุดสีแดง เอียงลงทางขวานิดเดียวพอ ต่อแผ่นให้ชนกันไม่มีร่อง และทำขอบกันตก',domino:'ใช้แผ่นบางตั้งสูง วางห่างกันประมาณครึ่งหนึ่งของความสูง ห่างเท่า ๆ กันไปจนถึงระฆัง',dam:'ด้านล่างรับแรงดันน้ำมากสุด ทำฐานหนา ด้านบนบางได้ ใช้หิน และปิดให้ชนหน้าผาทั้ง 2 ข้าง',egg:'หุ้มไข่ด้วยโฟมรอบด้าน ใต้ไข่หนาหน่อย แล้วทำแผ่นบางกว้าง ๆ ไว้ข้างบนให้ลมต้าน',blitz:'จรวดมารอบทิศและจากข้างบน ปิดทุกด้าน ใช้เหล็กชั้นใน แล้วทำเปลือกนอกให้แตกแทน'};
+const tipReady=()=>!!TIPS[LV[lv].id]&&((store.get('fails')||{})[LV[lv].id]||0)>=3;
+function countFail(st){if(st===0){const f=store.get('fails')||{};f[LV[lv].id]=(f[LV[lv].id]||0)+1;store.set('fails',f)}tipState(false);$('resTip').hidden=true;$('bResTip').hidden=st>0||!tipReady()}
+function tipState(show){const ok=tipReady();$('tipBox').textContent=ok?TIPS[LV[lv].id]:'';$('tipBox').hidden=!(ok&&show);$('bTip').hidden=!ok||show}
+$('bTip').onclick=()=>{tipState(true);SFX.ok()};$('bResTip').onclick=()=>{$('resTip').textContent=TIPS[LV[lv].id];$('resTip').hidden=false;$('bResTip').hidden=true;tipState(true);SFX.ok()};
+/* สอนใช้ปุ่ม 4 ขั้น */
+const TOUR=[{e:()=>$('pill'),t:'กดตรงนี้เพื่อดูโจทย์ เป้าหมาย 3 ดาว และงบที่ใช้ไป'},{e:()=>PH.matches?$('chips3'):$('hotbar'),t:'เลือกชิ้นส่วน ขนาด และวัสดุ แล้วแตะในฉากเพื่อวาง'},{e:()=>$('tools'),t:'วาง คือต่อเพิ่ม · แก้ คือย้าย หมุน ย่อขยาย · ลบ คือเอาชิ้นออก'},{e:()=>$('bCheck'),t:'สร้างเสร็จแล้วกดปุ่มนี้ ลองกี่ครั้งก็ได้ เก็บดาวที่ดีที่สุดไว้ให้'}];
+function tourShow(){document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));const T=$('tour');if(tourI<0||tourI>=TOUR.length){tourI=-1;T.hidden=true;document.body.classList.remove('touring');store.set('tour',1);tutShow();return}
+  $('coach').hidden=true;document.body.classList.add('touring');setMenu(false);closePane();if(PH.matches)setInfo(false);if(tool!=='build')setTool('build',true);const s=TOUR[tourI],el=s.e();el.classList.add('pulse');$('trStep').textContent='วิธีใช้ '+(tourI+1)+' จาก '+TOUR.length;$('trTxt').textContent=s.t;$('trNext').textContent=tourI===TOUR.length-1?'เริ่มเล่น':'ต่อไป';T.hidden=false;
+  const r=el.getBoundingClientRect(),W=T.offsetWidth,H=T.offsetHeight,x=Math.max(12,Math.min(innerWidth-W-12,r.left+r.width/2-W/2)),y=r.top>innerHeight/2?r.top-H-14:r.bottom+14;
+  const side=innerHeight<480&&r.left>innerWidth/2;T.style.left=(side?Math.max(12,r.left-W-14):x)+'px';T.style.top=Math.max(12,Math.min(innerHeight-H-12,side?r.top:y))+'px'}
+const maybeTour=()=>{if(!store.get('tour')){tourI=0;setTimeout(tourShow,350)}};
+$('trNext').onclick=()=>{tourI++;SFX.click();tourShow()};$('trSkip').onclick=()=>{tourI=99;tourShow()};$('bTour').onclick=()=>{tourI=0;tourShow()};
 renderSizes();setBrush('box',true);setTool('build',true);
 $('lgRoom').onclick=e=>{const b=e.target.closest('button');if(!b)return;lg.room=b.dataset.r;SFX.click();lookup()};
 $('lgNo').onclick=e=>{const b=e.target.closest('button');if(!b)return;lg.no=+b.dataset.n;if(lg.auto){$('lgName').value='';lg.auto=false}SFX.click();lookup()};
@@ -1580,7 +1726,7 @@ $('lgStart').onclick=()=>{const nm=cleanName($('lgName').value),miss=!lg.room?'�
   if(miss){$('lgHint').textContent='⚠ '+miss;$('lgHint').style.color='#d94a2b';SFX.bad();return}$('lgHint').style.color='';startAs({room:lg.room,no:lg.no,name:nm})};
 $('lgGo').onclick=()=>{lg.stars=null;startAs(student)};$('lgNot').onclick=logout;$('bLogout').onclick=logout;
 if(LOGIN){showWho();showLogin()}else $('ovLogin').hidden=true;
-openLevel(lastLevel());
+openLevel(lastLevel());setInfo(!PH.matches);if(!LOGIN)maybeTour();
 window.__t={balanceCalc,quakeRun,catchRun,marbleRun,domCalc,dominoRun,damRun,eggCalc,sandboxRun,TOYS,galRender,towerRun,boulderRun,floodRun,snowRun,bridgeTest,stormTest,makeFrame,get R(){return R},rocketRun,bombRun,makeBoatWorld,hullData,boatAuto,boatPlayStart,playDrop,get play(){return play},get cam(){return cam},boatSim,stormSim,sunSim,bridgeSim,setMat,MATS,matStats,get FLOOR(){return FLOOR},get veh(){return veh},runMission,get testing(){return testing},applyOrient,snapshot,get progNow(){return prog},startAs,logout,get student(){return student},get uid(){return uid},setTool,setBrush,placeBrush,camTo,showDiff,rotateBrush,get tool(){return tool},ghost,get lastHit(){return lastHit},depthMaps,edgesOfMap,tolScore,mapScore,scoreViews,group,addShape,check,openLevel,LV,specOf:specOfLive,voxels,load,push,get sels(){return sels},setSel,rot,toggleHole,SH,prog,clone,groupSel,ungroupSel,units,get ts(){return ts},tc,pivot,afterEdit,unionBox,dropDown,setMulti};
 }
 </script>
